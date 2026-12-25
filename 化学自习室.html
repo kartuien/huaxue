@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学自习室 · 高一化学</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#192f35;--soft:#5a7076;--line:#dfe7e5;--g:#08765c;--mint:#e1f6eb;--paper:#f7f9f8}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;transition:.16s}button:hover{color:var(--g)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ecac32;outline-offset:2px}button:disabled{cursor:default}svg{vertical-align:middle}h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.35;letter-spacing:-.6px}h2{font-size:21px;line-height:1.45}h3{font-size:17px}small,.small{font-size:13px;color:var(--soft)}p{color:var(--soft)}b,strong{font-weight:650}.icon{width:21px;height:21px;flex-shrink:0}aside{width:222px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;background:white;border-right:1px solid var(--line);padding:30px 18px 22px;overflow:auto;z-index:3}.brand{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:800;padding:0 7px;letter-spacing:1px}.brand i{background:var(--g);color:white;width:39px;height:39px;border-radius:13px;display:grid;place-items:center;transform:rotate(-5deg)}.brand i svg{width:26px;height:26px}nav{margin:32px 0 22px;display:grid;gap:6px}nav button,.row,.primary,.outline,.ghost,.tag,.search,.badge{display:inline-flex;align-items:center;gap:9px}nav button{padding:11px 15px;font-size:15px;font-weight:550;border-radius:11px;gap:13px}nav button:hover,.chip:hover{background:#f3f7f5}nav .on,nav .on:hover,.chip.on{color:var(--g);background:var(--mint);font-weight:700}nav small{margin:17px 15px 6px;font-size:12px;letter-spacing:1.6px}nav small:first-child{margin-top:0}.sidefoot{margin-top:auto;padding:15px;border:1px solid var(--line);border-radius:15px;background:#f9fcfa;font-size:13px}.sidefoot b{color:var(--g)}.track{height:7px;margin:10px 0;background:#dfeae5;border-radius:20px;overflow:hidden}.track i{display:block;background:#20a77b;height:100%;border-radius:20px}.body{margin-left:222px}.top,main{max-width:1260px;margin:auto;padding:0 clamp(25px,4vw,64px)}header{background:white;border-bottom:1px solid var(--line)}.top{min-height:77px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.top h2{font-size:19px}.search{color:#627579;background:#f6f8f7;border:1px solid var(--line);font-size:14px;padding:8px 12px;border-radius:11px;width:255px}.search kbd{margin-left:auto;font:12px inherit;border:1px solid #dae2df;background:white;padding:0 6px;border-radius:5px;font-size:12px}.score{font-weight:bold;font-size:14px;border-left:1px solid var(--line);padding-left:20px;margin-left:10px}.score svg{color:#d7941a;fill:#ffda69}
+main{padding-top:30px;padding-bottom:75px}.hero{background:linear-gradient(105deg,#dff7e9,#c9f1e5);border-radius:23px;overflow:hidden;position:relative;padding:35px 4%;isolation:isolate;border:1px solid #bfe9d9}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#29977916 1px,transparent 1px),linear-gradient(90deg,#29977916 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent 20%,black);z-index:-2}.hero>svg{position:absolute;right:1.5%;width:44%;height:100%;top:0;z-index:-1}.hero h1{font-size:clamp(29px,3vw,44px);color:#123e36;margin:10px 0 7px;letter-spacing:0}.hero p{color:#386159;margin-bottom:23px;max-width:55%}.badge,.tag{font-size:13px;border-radius:8px;padding:4px 10px;color:var(--g);background:var(--mint);font-weight:600}.badge{background:#fff9;border-radius:20px}.badge .icon{width:16px;height:16px}.primary,.outline,.ghost{font-size:14px;font-weight:650;border-radius:11px;padding:10px 17px;justify-content:center}.primary{color:white;background:var(--g)}.primary:hover{background:#035c48;color:white;transform:translateY(-1px)}.outline{border:1px solid var(--line);background:white}.outline:hover,.option:hover:enabled{border-color:#5cb192}.ghost{color:var(--g);padding:5px 0}.primary svg,.ghost svg{width:18px}.section{margin:29px 0 15px}.grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,.tile,.option,details{border-radius:17px;border:1px solid var(--line);background:white;min-width:0}.panel,.tile{padding:22px}.tile{position:relative;text-align:left;display:block;width:100%;box-shadow:0 3px 6px #263c3603}.tile:hover,.linebtn:hover,.element:hover{border-color:#85c7ae;box-shadow:0 6px 16px #00452e09;transform:translateY(-2px)}.tile p{font-size:14px;margin-top:6px}.tile>.icon{position:absolute;top:19px;right:18px;width:18px;color:#657b7b}.tile .art{width:65px;height:61px;margin:-5px 0 9px}.tile h3{font-size:18px}.stack{display:grid;gap:13px}.chapter{background:white;border-radius:15px;border:1px solid var(--line);overflow:hidden}.chapter summary{display:flex;align-items:center;padding:17px 20px;gap:16px;cursor:pointer;list-style:none}.num{display:grid;place-items:center;width:49px;height:49px;border-radius:13px;background:var(--t,#e2f7ef);color:var(--c,#08765c);font-size:20px;font-weight:750;flex:none}.chapter[open] summary>.icon{transform:rotate(90deg)}summary::-webkit-details-marker{display:none}.push{margin-left:auto}.lessons{margin:0 20px 12px;border-top:1px solid var(--line)}.linebtn{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border-radius:10px;text-align:left}.linebtn:hover{background:#f4faf7;box-shadow:none;transform:none}.linebtn svg{color:var(--g);width:18px}.wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:white;border-radius:10px;padding:7px 14px;font-size:14px}.chip.on{border-color:#9bd4bf}.heading{margin-bottom:22px}.heading p{margin-top:7px}.back{margin-bottom:15px}.note,.eq,.hint,.wrong,.good{padding:14px 17px;border-radius:12px;background:#e8f7ef;color:#145a48;overflow-wrap:anywhere}.hint{background:#fff6db;color:#775218}.wrong{background:#fff0eb;color:#953b26}.good{background:#e3f8eb}.eq{background:#f0f5f7;color:#153c4a;font-weight:650;font-size:18px;white-space:normal}.lead{font-size:17px}.ink{color:var(--ink)}.option{padding:13px 17px;display:flex;align-items:center;gap:13px;width:100%;border-radius:12px}.option b{border-radius:8px;background:#f1f5f4;min-width:30px;text-align:center}.option.ok{border-color:#329771;background:#e8f9ef}.option.bad{border-color:#df987e;background:#fff3ef}.option:disabled{color:var(--ink)}.elements{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:11px}.element{border:1px solid var(--line);border-radius:14px;background:var(--t);color:var(--c);padding:8px 13px 13px;position:relative;text-align:center}.element strong{display:block;font-size:28px;line-height:1.2}.element small{display:block;text-align:left;color:inherit;font-size:12px}.element.on{box-shadow:inset 0 0 0 2px currentColor}.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chain span{background:#eff3f4;padding:7px 11px;border-radius:9px;font-size:14px}.chain .active{background:var(--g);color:white}.chain .done{background:#daf6e9;color:var(--g)}.lab{display:grid;grid-template-columns:32% 1fr;gap:20px;align-items:start}.labfigure{background:#eef8f5;border-radius:15px;padding:18px}.labfigure>svg{display:block;margin:0 auto;max-width:225px;width:100%}.labfigure b{display:block;margin-bottom:4px}.formula{font-size:27px;font-weight:bold;letter-spacing:.5px}.adjust{display:flex;align-items:center;justify-content:center;gap:6px}.adjust button{background:white;border:1px solid var(--line);width:32px;height:32px;border-radius:9px;text-align:center;font-size:19px}.adjust b{min-width:20px;text-align:center}.piece{background:#edf4f6;border-radius:14px;display:grid;text-align:center;gap:10px;padding:14px 10px}.center{justify-content:center;text-align:center}.piece strong{font-size:20px}.match{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.match button{text-align:center;padding:15px 5px;min-height:94px;background:#f2f4ff;border:1px solid #d7dbfa;border-radius:13px;font-size:17px;font-weight:600}.match .selected{border-color:#6752cc;background:#e4deff}.match .found{background:var(--mint);color:var(--g);border-color:#b7e5d0}.match .miss{background:#ffede9;border-color:#e9a590}.ops summary{padding:17px 21px;cursor:pointer;font-weight:650}.ops>div{padding:0 21px 18px}dialog{border:1px solid var(--line);border-radius:18px;padding:20px;width:min(640px,93vw);color:inherit;max-height:78vh}dialog::backdrop{background:#0b292d66}input{width:100%;border:1px solid var(--line);padding:12px;border-radius:10px;background:white}.muted{color:var(--soft)}.rules{border-top:1px solid var(--line);padding-top:14px}.nowrap{white-space:nowrap}.space{height:5px}.breathe{animation:rise .3s ease-out}@keyframes rise{from{transform:translateY(4px);opacity:.6}}@media(max-width:1100px){aside{width:192px;padding:22px 12px}.body{margin-left:192px}.brand{font-size:19px}.tile{padding:17px}.grid{gap:12px}.hero{padding:28px 3.5%}.lab{grid-template-columns:30% 1fr}.labfigure{padding:13px}.top,main{padding-inline:24px}}
+@media(max-width:900px){aside{position:static;width:100%;padding:14px 18px 0;border-bottom:1px solid var(--line)}.brand{padding:0}.brand i{width:32px;height:32px}.sidefoot,nav small,.top h2{display:none}nav{display:flex;overflow-x:auto;gap:6px;margin:12px 0 9px}nav button{flex:none;padding:7px 10px;font-size:14px;gap:6px}nav button .icon{width:17px}.body{margin:0}.top{min-height:55px}.search{padding:5px 10px}.top,main{padding-inline:18px}main{padding-top:19px}.top>.row{width:100%;justify-content:space-between}.two{grid-template-columns:1fr}.section{margin-top:22px}}
+@media(max-width:660px){.hero{padding:22px 19px 25px}.hero h1{font-size:26px}.hero p{max-width:63%;font-size:14px;margin-bottom:15px}.hero>svg{width:43%;height:55%;top:auto;bottom:3px;right:-2%}.grid,.lab{grid-template-columns:1fr}.tile{padding:15px}.tile .art{float:left;width:54px;height:54px;margin:0 13px 4px 0}.tile p{font-size:13px;margin-top:3px}.tile h3{font-size:16px}.tile>.icon{right:12px;top:15px}.chapter summary{padding:14px 12px;gap:10px}.num{width:38px;height:41px;font-size:17px}.chapter summary small.push,.search kbd{display:none}.chapter summary>.icon{margin-left:auto}h3{font-size:16px}h2{font-size:19px}h1{font-size:25px}.panel{padding:16px}.top,main{padding-inline:13px}.labfigure>svg{float:left;width:100px;margin-right:12px}.score{margin:0;padding-left:12px;white-space:nowrap}.search{width:auto;flex:1}.elements{grid-template-columns:repeat(4,1fr);gap:7px}.element{padding:5px 8px;font-size:14px}.element strong{font-size:22px}.match button{font-size:14px}.eq{font-size:16px}.lessons{margin-inline:8px}.chapter summary h3{font-size:15px}.option{padding:11px}.chip{padding:6px 10px}.piece{padding:10px 6px}.primary{padding:9px 13px}}
+@media(max-width:660px){nav{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;gap:3px}nav button{font-size:13px;justify-content:center;padding:7px 1px;gap:2px}nav button .icon{display:none}nav button b.push{margin-left:2px}aside{padding-inline:10px}.section>small{max-width:60%;text-align:right}.chapter summary>div{min-width:0}.hero>svg{bottom:0}.labfigure{overflow-wrap:anywhere}}@media(max-width:385px){nav button{font-size:12px}}.panel>.between>input[type=range]{cursor:pointer}.panel>.between>.tag{flex-shrink:0}
+.current{background:#e6f7ef}.labdeck,.workgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:stretch}.labdeck>.stack,.workgrid>.stack{align-content:center}.workgrid{grid-template-columns:38% 1fr}.labpic{padding:18px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;text-align:center;background-color:#e2f4ef;background-image:radial-gradient(#57b79b37 1px,transparent 1px);background-size:16px 16px;border:1px solid #c6e4db;min-width:0;overflow-wrap:anywhere}.labpic>.tag{background:white}.glass{max-width:320px;display:block;width:100%;margin:10px auto}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tool{display:flex;flex-direction:column;align-items:center;border-radius:13px;background:white;padding:8px 3px;border:1px solid var(--line);font-weight:600;font-size:14px;cursor:grab}.tool:hover,.hot{border-color:#17a580;background:#dcf8ec;box-shadow:0 2px 0 #41a88a}.tool *{pointer-events:none}.tool:active{cursor:grabbing;transform:scale(.95)}.samples,.splitlab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;width:100%}.splitlab{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;gap:6px}.sample{background:#ecf6f3;text-align:center;padding:12px 8px;border-radius:14px;overflow-wrap:anywhere;border:1px solid #c5e1d8}.sample button{width:100%}.sample small{display:block;margin-top:7px;font-size:13px}.sample:hover{border-color:var(--g)}.sample select{width:100%;font:inherit;background:white;border:1px solid var(--line);color:var(--ink);padding:9px 2px;text-align:center;border-radius:9px;cursor:pointer;margin-top:8px}.routeboard{display:flex;align-items:center;justify-content:space-evenly;gap:8px;text-align:center;border-radius:17px;padding:27px 10px;color:white;background:radial-gradient(circle at 15% 120%,#296b67,transparent 65%),#143340}.routeboard small{color:#9ee5c8}.routeboard strong{display:block;font-size:clamp(19px,3.2vw,33px)}.routeboard .icon{width:32px;height:32px}.hand{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.playcard{min-width:104px;max-width:150px;padding:8px 12px;border-radius:14px;height:120px;background:linear-gradient(150deg,#eef1ff,#dcd5ff);border:2px solid #b3aae6;color:#4d4192;display:flex;flex-direction:column;box-shadow:0 3px 0 #b1a7e1}.playcard:nth-child(even){background:linear-gradient(150deg,#fffbdf,#ffecb9);border-color:#ecc374;color:#965418;box-shadow:0 3px 0 #e3ba6a}.playcard:hover{transform:rotate(-3deg) translateY(-5px)}.playcard b{margin:auto}.prize{animation:pop .4s ease-out}.newtiles{margin:17px 0}.newtiles .art{float:left;width:50px;height:50px;margin:0 13px 0 -5px}.newtiles .tile{padding:18px}.newtiles .tile h3{font-size:17px}.newtiles .tile p{font-size:13px;margin-top:3px}.newtiles .tile>.icon{width:16px;right:12px;top:14px}.note .chip{display:inline-block;margin:4px 0}aside{padding-top:22px}nav{gap:3px;margin-top:18px}nav button{padding-block:9px}.labpic>b{max-width:100%}#response{min-width:0}
+@keyframes pop{0%{transform:scale(.93)}65%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media(max-width:1100px){.newtiles .art{display:none}.tools{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){nav{margin:10px 0}.workgrid{grid-template-columns:36% 1fr}.tools{grid-template-columns:repeat(4,1fr)}.workgrid>.labpic{padding:12px 7px}.splitlab{grid-template-columns:1fr}.splitlab svg{max-width:105px}}
+@media(max-width:680px){.labdeck,.workgrid{grid-template-columns:1fr;gap:10px}.labpic{padding:10px}.labpic>.glass{max-width:185px;margin:1px}.splitlab{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{font-size:12px;padding:5px 1px}.tool svg{width:27px;height:27px}.samples{gap:5px}.sample{padding:9px 2px;font-size:13px}.sample select{font-size:12px}.sample small{font-size:11px}.playcard{min-width:82px;height:88px;padding:6px;font-size:14px}.hand{gap:7px}.newtiles .art{display:block}.workgrid>.stack{gap:8px}.workgrid .note,.workgrid .wrong,.workgrid .good{font-size:14px;padding:9px 12px}nav{grid-template-columns:repeat(3,1fr)}.newtiles{gap:7px}.newtiles .tile{padding:12px 16px}.newtiles .tile>.icon{right:17px}aside{padding-top:12px}.workgrid .wrap{gap:6px}.workgrid .outline{padding:6px 10px}}
+
+
+textarea{font:inherit;color:inherit;width:100%;resize:vertical;padding:14px;border:1px solid #c5dcd3;background:#f8fbfa;border-radius:13px}.criterion{display:flex;gap:9px;cursor:pointer;padding:10px;background:#f4f7f6;border-radius:10px;align-items:center}.criterion input{flex:none;width:19px;height:19px;accent-color:#08765c}.sample button .glass{max-width:200px}.workgrid .stack{min-width:0}.workgrid .tool{overflow-wrap:anywhere}.sample button:hover{color:#08564e}.sample button:hover .glass{transform:translateY(-3px)}.sample button .glass{transition:.2s}.sample button{display:block}.labpic .glass{pointer-events:none}button{ -webkit-tap-highlight-color:transparent }
+:root{--paper:#f6f8f8;--g:#056e58;--line:#dfe7e5;--ink:#192f38}
+main{max-width:1280px}.top{max-width:1280px}.score{border:1px solid #f5e4b8;border-radius:22px;background:#fff9e9;color:#795212;padding:6px 13px}.top h2{letter-spacing:.5px}.hero>svg{right:3%}.hero{background-color:#def7eb;box-shadow:inset 0 2px 1px #ffffff69}.hero p{font-size:16px}.hero .primary{padding:11px 21px;box-shadow:0 4px 9px #0d84512b}.hero .outline{padding:10px 14px;background:#fff9;border-color:#a4d8c7;color:#165449}
+.dashcard{border-radius:17px;background:#f0edff;border:1px solid #dfd9fa;padding:18px 22px 20px;position:relative;overflow:hidden}.dashcard:nth-child(2){background:#e4f4fa;border-color:#cde6ed}.dashcard:nth-child(3){background:#fff2d9;border-color:#f1e1c2}.dashcard .art{width:56px;height:56px;transition:.21s}.dashcard .icon{align-self:flex-start;width:18px;color:#466061}.dashcard h3{font-size:18px;margin:8px 0 2px}.dashcard p{color:#495a66;font-size:14px}.dashcard:hover{box-shadow:0 8px 14px #1b443b0e;transform:translateY(-3px);color:var(--ink)}.dashcard:hover .art{transform:rotate(-7deg) scale(1.1)}
+.homebottom{display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:22px}.homebottom>div{min-width:0}.resources .panel{padding:10px 14px}.resources .linebtn i{border-radius:10px;background:#e0f4ea;color:var(--g);display:grid;place-items:center;width:38px;height:38px}.resources .linebtn small{display:block}.resources .linebtn{padding:12px 4px}.resources .linebtn+.linebtn{border-top:1px solid var(--line)}.resources .row{padding:7px}.resources .row svg{color:var(--g)}.resources .stack{gap:3px}.chapter summary small{line-height:1.6;display:block}.chapter summary h3{margin-bottom:2px}.chapter summary:hover{background:#f7fcfa}
+.mobilemenu,.mobsearch{display:none}nav button b.push{font-size:12px;color:#ae4a18;background:#fff0dc;border-radius:12px;min-width:21px;text-align:center}.labpic .tag{box-shadow:0 1px 5px #47654e15}.tools{gap:10px}.tool{box-shadow:0 2px 0 #e0e8e5;transition:transform .15s}.tool:hover{transform:translateY(-2px)}.tool.react{background:#f0ecff;border-color:#ddd6fa;color:#483f7e}.tool.react svg{fill:#c7b9ff;stroke:#544196}.tool.thermal{background:#fff6df;border-color:#f1dfb2;color:#76460b}.tool.thermal svg{fill:#ffdf99;stroke:#8d520f}.tool.hot{outline:3px solid #25ac82}.tool.used{box-shadow:inset 0 0 0 1px #44a489}.tool.used span:after{content:' ✓';color:#08765c}.workgrid{margin-top:16px}.workgrid>.stack{padding:16px;border-radius:18px;border:1px solid var(--line);background:#fff}.workgrid .labpic{border:2px dashed #94cabb}.workgrid .hot{border-color:#198766}.workgrid [role=status]{animation:rise .25s}.workgrid [role=status]:before{font-weight:700}.workgrid .wrong:before{content:'再想想　'}.workgrid .good:before{content:'✓　'}.workgrid .labpic .glass{max-width:290px}.workgrid .labpic .splitlab .glass{max-width:155px}.workgrid .labpic>b{display:block;background:#ffffffbf;padding:7px 12px;border-radius:10px}.workgrid .hint{padding:10px;font-size:14px}.workgrid .panel{padding:12px}.panel,.chapter,.tile{box-shadow:0 2px 4px #1b393007}.rules{line-height:1.8}
+@media(min-width:901px) and (max-width:1160px){.homebottom{grid-template-columns:1fr}.resources{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.resources .section{grid-row:1}.chapter summary{padding:14px}.hero>svg{right:1%}.hero p{font-size:14px}.dashcard{padding:15px}.tools{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){aside{position:sticky;top:0;display:grid;grid-template-columns:1fr auto auto;align-items:center;padding:12px 16px;gap:10px;overflow:visible;box-shadow:0 3px 9px #172f3406}.mobilemenu,.mobsearch{display:flex;align-items:center;gap:5px;border-radius:9px;padding:6px 9px;font-size:14px}.mobilemenu{background:var(--mint);color:var(--g)}.mobilemenu svg,.mobsearch svg{width:18px;height:18px}aside nav{display:none;grid-column:1/-1}.expanded nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0}nav button{justify-content:center;padding:8px 3px;font-size:14px}nav button .icon{display:inline-block;width:16px}header{display:none}body{scroll-padding-top:65px}html{scroll-padding-top:65px}main{padding-top:16px}.homebottom{grid-template-columns:1fr;gap:0}.resources .panel:first-of-type{display:block}.dashcard{padding:13px}.hero p{font-size:14px}.brand{font-size:18px}.tools{gap:7px}.workgrid>.stack{padding:12px}.workgrid .tool{font-size:13px}.workgrid .tool svg{width:29px;height:29px}}
+@media(max-width:680px){.hero{padding:19px 16px 21px}.hero>svg{width:42%;right:-2%;bottom:2px}.hero h1{font-size:25px}.hero p{max-width:62%;font-size:13px}.hero .primary{padding:9px 13px}.hero .outline{display:none}.dashcard{padding:12px 14px 12px 82px;min-height:82px}.dashcard .art{position:absolute;left:15px;top:15px;width:49px;height:49px}.dashcard .icon{position:absolute;top:16px;right:14px}.dashcard h3{margin:0 0 2px;font-size:16px}.dashcard p{font-size:13px}.actions{grid-template-columns:1fr;gap:9px}.section{margin:19px 0 10px}.section .ghost{font-size:13px}.chapter summary>div small{font-size:12px}.workgrid .labpic>.glass{max-width:146px}.workgrid .labpic .splitlab .glass{max-width:85px;margin:0 auto}.workgrid .labpic>b{font-size:13px}.workgrid .labpic{padding:8px}.workgrid{margin-top:9px}.workgrid>.stack{padding:9px}.tool{padding:5px 0}.tools{gap:6px}.workgrid .tool{font-size:12px}.workgrid .tool svg{width:24px;height:24px}.workgrid .note,.workgrid .good,.workgrid .wrong{font-size:13px}.workgrid .tag{font-size:12px}.workgrid .panel{font-size:14px;padding:7px 10px}.workgrid input[type=range]{height:20px;padding:0}.workgrid .panel small{font-size:12px}.workgrid .stack{gap:9px}.back{margin-bottom:6px}.workgrid .outline{padding:6px 10px}.workgrid .splitlab{margin-top:5px}.workgrid .sample{padding:4px 2px}.workgrid .sample small{margin:0}.workgrid .labpic{gap:2px}.workgrid+.small{font-size:12px}aside{padding:11px 12px;gap:5px}.mainlab .between h2{font-size:17px}.mainlab>.between+p{font-size:13px}.mainlab .track{height:5px;margin:6px 0}.section>small{font-size:11px}.brand{font-size:17px;letter-spacing:0}.expanded nav button{font-size:13px}.expanded nav button svg{display:none}.mobilemenu,.mobsearch{font-size:13px;padding:6px}.chapter summary{padding:12px}.resources .linebtn{padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.elbrowser{display:grid;grid-template-columns:minmax(310px,38%) minmax(0,1fr);gap:17px;align-items:start}.elpicker{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}.elpicker select{font:inherit;font-size:14px;color:var(--g);background:#f0f8f5;padding:6px 9px;border:1px solid var(--line);border-radius:9px}.elements{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;gap:7px;max-height:535px;overflow:auto;padding-right:3px;scrollbar-width:thin}.element{font-size:13px;padding:6px 3px}.element strong{font-size:23px}.element small{margin-left:5px;line-height:1.15}.element:hover{transform:none}.elbrowser #detail{scroll-margin-top:12px}.elbrowser #detail .tag{white-space:normal}.elbrowser #detail h2{white-space:nowrap}.gamelinks .tile{background:linear-gradient(118deg,#daf5ed,#effbf7);border-color:#bce9dc}.gamelinks .tile:nth-child(2){background:linear-gradient(118deg,#e8e1ff,#f4f3ff);border-color:#d9cffb}.gamelinks .tile .art{width:70px;height:70px}.medalbox{background:white;border:1px solid var(--line)}.medalbox .chip{margin-right:7px}.medalbox b{color:var(--ink)}
+@media(max-width:900px){.elements{grid-template-columns:repeat(7,1fr);max-height:185px}.elbrowser{grid-template-columns:1fr}.elpicker{padding:11px}.elpicker .elements{margin-top:9px}.elements .element{padding:5px 1px}.element strong{font-size:20px}.elbrowser #detail h2{font-size:18px}.elbrowser #detail>.between>.tag{font-size:12px}.element small{font-size:11px}.gamelinks .tile .art{width:50px;height:50px}}
+@media(max-width:540px){.elements{grid-template-columns:repeat(5,1fr);max-height:158px}.element small{font-size:10px}.element{line-height:1.35}.elbrowser #detail .eq{font-size:16px}.medalbox .chip{font-size:12px}.elbrowser #detail .lead{font-size:15px}}
+.deepList .tile{padding:17px 20px;background:linear-gradient(120deg,#fff,#edf9f5)}.deepList .tile:nth-child(even){background:linear-gradient(120deg,#fff,#f1f0ff)}.deepList h3{margin-top:9px}.deepgrid{display:grid;grid-template-columns:44% minmax(0,1fr);gap:17px;align-items:start}.flowgraph{text-align:center;background:#eaf2f1;border-radius:18px;padding:16px 12px;font-size:14px;min-width:0}.flowgraph>b{display:block;padding:4px 0}.dnode{display:flex;align-items:center;justify-content:center;gap:7px;background:white;padding:8px 5px;border:1px solid #cfdfdf;border-radius:10px;margin:8px auto;width:100%;font-weight:600}.dnode span{font-size:12px;line-height:20px;min-width:20px;border-radius:50%;background:#e6efee;color:#375b52}.flowgraph>.dnode{max-width:215px}.dnode.passed{background:#dcf5e7;color:#08563f}.dnode.missed{border-color:#ce8554}.dnode.active{background:#086e59;color:white;border-color:#086e59}.dnode:hover{outline:2px solid #58ad9d}.lanes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lanes p{font-size:13px;line-height:1.5;margin:8px 0;color:#31425a}.lanes>div{padding:10px 6px 4px;border-radius:13px;background:#d3e8fa;color:#174f77}.lanes>div+div{background:#e5def8;color:#674797}.fork{width:51%;height:16px;border:2px solid #84a8a3;border-bottom:0;margin:5px auto 0;border-radius:9px 9px 0 0}.invert{transform:rotate(180deg);margin:0 auto 5px}#hardq{scroll-margin-top:12px}#hardInput{min-width:0}a{color:var(--g)}@media(max-width:940px){.deepgrid{grid-template-columns:1fr}.flowgraph{font-size:13px;padding:10px}.dnode{margin:5px auto;padding:6px 2px}.fork{height:11px}.deepList .tile h3{font-size:16px}} </style>
+<aside><button class="brand" onclick="go('home')"></button><button class="mobsearch" onclick="searchOpen()" aria-label="搜索"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>搜索</button><button class="mobilemenu" aria-expanded="false" onclick="mobileNav()"></button><nav></nav><div class="sidefoot"></div></aside><div class="body"><header><div class="top between"></div></header><main></main></div>
+<dialog><div class="row" style="width:100%"><input placeholder="搜索元素、化学式、操作或知识点" aria-label="全站搜索" oninput="results(this.value)"><button class="outline" onclick="dlg.close()">关闭</button></div><div id="results"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog')
+const paths={flask:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14q2-1 4 0t4 0M18 6h4m-2-2v4',map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',atom:'M12 12h.01M12 11a1 1 0 1 1-.01 0 M4 4C-2 10 14 26 20 20S10-2 4 4ZM4 20C-2 14 14-2 20 4S10 26 4 20Z',book:'M12 6Q7 2 2 5v14q5-3 10 0 5-3 10 0V5q-5-3-10 1v13',flow:'M3 3h7v6H3zM14 15h7v6h-7zM6 9v9h8M14 6h5v5',game:'M8 6h8q4 0 5 5l1 7q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-7q1-5 5-5ZM6 11h4M8 9v4M16 12h.1M18 10h.1',star:'M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z',log:'M6 3h13v18H6q-3-2 0-4h13M4 19V5q0-2 2-2M9 8h6M9 12h4',search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM15 15l6 6',right:'M9 5l7 7-7 7',arrow:'M3 12h18m-7-7 7 7-7 7',back:'M21 12H3m7-7-7 7 7 7',up:'M5 19 19 5M6 5h13v13',check:'M3 12l6 6L21 6',circle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',target:'M20 12a8 8 0 1 1-8-8M16 12a4 4 0 1 1-4-4M12 12 21 3M16 8V4l4-3v4h3l-4 3z'}
+const ico=k=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+const heroArt=`<svg viewBox="0 0 450 280" fill="none" stroke="#194f4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path fill="#afe7d8" stroke="none" d="M79 213Q2 127 113 82T311 39Q456 63 392 188T79 213"/>
+<ellipse cx="238" cy="242" rx="184" ry="13" fill="#8fd4c3" stroke="none"/>
+<g transform="rotate(12 329 144)"><path fill="#f7fffd" d="M302 48v139a17 17 0 0 0 34 0V48"/><path fill="#ad98ed" stroke="none" d="M306 103q9 5 26-2v85a13 13 0 0 1-26 0Z"/><rect x="297" y="38" width="44" height="12" rx="6" fill="white"/><path d="M324 66h11m-7 13h7m-11 13h11"/><path stroke="white" d="M311 109v50"/></g>
+<g transform="rotate(-8 139 153)"><path fill="#f5fffd" d="M116 48v69L58 209q-17 28 16 28h147q28 0 12-28l-62-92V48Z"/>
+<path fill="#28c49c" d="M97 157q27-13 50-1t44-1l36 58q11 18-8 18H74q-20 0-9-18Z" stroke="none"/>
+<path d="M94 154q27-13 53-1t47-1M118 86h18m-18 15h10m-10 15h18" />
+<rect x="108" y="39" width="71" height="15" rx="7" fill="white"/><path d="M84 207l23-37m20-41 3-5" stroke="white" stroke-width="8"/>
+<g fill="#ddfff2" stroke="none"><circle cx="169" cy="185" r="7"/><circle cx="128" cy="198" r="5"/><circle cx="190" cy="212" r="4"/></g></g>
+<path fill="#f6ffff" d="M219 120h103l-10 15v89q0 15-15 15h-64q-13 0-13-15v-89l-12-15Z"/>
+<path fill="#ffc856" stroke="none" d="M226 171q19 7 42 0t38 0v52q0 10-10 10h-61q-9 0-9-10Z"/><path d="M222 169q22 7 46-1t42 0m-89-33h18m-18 14h10m-10 14h18m-18 14h10m-10 14h18m-18 14h10"/>
+<path d="M294 146v62" stroke="white" stroke-width="7"/>
+<path d="M301 239l9-17 14-4 10-20 17 5 7 12 14 1 14 23Z" fill="#fff"/><path d="M324 218l11 6 9-12-10-14m1 26-3 15m26-24-14-3m28 4-9 12 4 11" stroke="#89b9b1" stroke-width="2.5"/>
+<g fill="#ffdf71"><path d="M57 87q2 16 15 17-13 2-15 17-2-15-15-17 13-1 15-17ZM393 113q2 13 13 15-11 1-13 14-2-13-13-14 11-2 13-15Z"/></g>
+<g fill="#6edbb9"><circle cx="196" cy="85" r="9"/><circle cx="218" cy="58" r="5"/><circle cx="70" cy="161" r="6"/></g><g transform="rotate(-12 261 88)" fill="#215d55" stroke="none" font-size="25" font-weight="750"><text x="232" y="95">NaCl</text></g></svg>`
+const arts=[
+'<rect x="9" y="9" width="46" height="47" rx="9" fill="#b1edcc" transform="rotate(-8 32 32)"/><g transform="rotate(-8 32 32)" fill="#155646" stroke="none" font-weight="bold"><text x="16" y="23" font-size="11">26</text><text x="17" y="47" font-size="26">Fe</text></g><path d="M55 5v12m-6-6h12" stroke="#188763"/>',
+'<rect x="5" y="14" width="45" height="39" rx="7" fill="#d3ccff" transform="rotate(-8 30 30)"/><rect x="13" y="18" width="45" height="36" rx="6" fill="#f2efff" transform="rotate(6 35 36)"/><path d="m22 30 25 3-5-6m5 6-6 4m6 6-25-3 6-4m-6 4 5 5" stroke="#6854b5"/>',
+'<path fill="#ffda77" d="M21 18h22q11 0 13 12l4 18q0 13-11 5L39 44H25l-10 9Q3 61 4 48l4-18q2-12 13-12Z"/><path d="M17 32h12m-6-6v12m9-20q-2-13 13-10"/><circle fill="#fff" cx="41" cy="35" r="2.5"/><circle fill="#fb8b5a" cx="48" cy="28" r="2.5"/>']
+const art=i=>'<svg class="art" viewBox="0 0 64 64" fill="none" stroke="#234448" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">'+arts[i]+'</svg>'
+
+const rows=s=>s.trim().split('\n').map(x=>x.split('|'))
+const chapters=rows(`
+物质及其变化|分类与转化 · 离子反应 · 氧化还原
+海水中的重要元素——钠和氯|钠及其化合物 · 氯及其化合物 · 物质的量
+铁、金属材料|铁的价态转化 · 合金 · 铝及其化合物
+物质结构　元素周期律|原子结构 · 元素周期表 · 化学键
+化工生产中的重要非金属元素|硫 · 氮 · 无机非金属材料 · 粗盐提纯`)
+// 章、题名、核心、推理、实例、易错、问题、选项、解析
+const lessons=rows(`
+1|分类、分散系与物质转化|先看有几种物质，再看元素组成。|纯净物分单质和化合物。化合物可以分为氧化物、酸、碱、盐等。盐由金属阳离子或铵根等与酸根构成。溶液、胶体、浊液都属于混合物。胶体分散质粒子直径一般为 1～100 nm，能观察到丁达尔效应。|CaO → Ca(OH)₂ → CaCO₃，先加水，再通入适量 CO₂。|碱性氧化物能与酸反应生成盐和水。金属氧化物中也有两性氧化物，如 Al₂O₃。|用一束光照射，哪一杯通常能看见明显光路？|氢氧化铁胶体/稀食盐水/蔗糖溶液|胶体粒子使光发生散射。另两杯是普通溶液。
+1|电解质与电离|辨别对象、条件和导电粒子。|在水溶液里或熔融状态下能自身电离出离子的化合物叫电解质。强电解质在水中溶解的部分完全电离，弱电解质只部分电离。|Na₂SO₄ → 2Na⁺ + SO₄²⁻　／　HClO ⇌ H⁺ + ClO⁻|铜能导电却是单质。盐酸是混合物，HCl 才是电解质。难溶和弱电解质是两个概念。|下列哪种物质属于电解质？|固体 NaCl/铜丝/氯化钠溶液|固体中离子不能自由移动，熔化或溶于水后可以移动。分类时看化合物本身。
+1|离子方程式与共存|写、拆、删、查。|写出配平的反应式。把水溶液里易溶且完全电离的强电解质拆成离子。删去两边相同的离子。最后查原子数和总电荷。复分解反应常因生成沉淀、气体或弱电解质而发生。|Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑　消去 Na⁺、Cl⁻ 后得到 CO₃²⁻ + 2H⁺ → H₂O + CO₂↑|固体、气体、水、弱酸和弱碱通常保留化学式。酸性条件还要考虑 H⁺，共存也要排查氧化还原。|在强酸性溶液中，哪组离子能大量共存？|Na⁺、Cl⁻/K⁺、CO₃²⁻/Na⁺、OH⁻|H⁺ 会消耗 CO₃²⁻ 或 OH⁻。Na⁺、Cl⁻ 没有被消耗。
+1|氧化还原与电子守恒|升失氧，降得还。先圈变化的元素。|化合价升高，失电子，被氧化，所在反应物是还原剂。化合价降低，得电子，被还原，所在反应物是氧化剂。总升高数等于总降低数。|Fe + 2Fe³⁺ → 3Fe²⁺　一个 Fe 从 0 到 +2，两个 Fe³⁺ 各从 +3 到 +2。|氧化剂自身被还原。反应有无氧元素，不能单独作为判据。|上述反应中，1 mol Fe 完全反应时转移多少电子？|2 mol/1 mol/3 mol|每个铁原子失去 2 个电子，两个 Fe³⁺ 正好接收。氧化剂是 Fe³⁺。
+2|钠、氧化钠与过氧化钠|钠易失去 1 个电子。反应条件决定产物。|钠与水反应的现象可记为浮、熔、游、响、红。密度小所以浮，反应放热且熔点低所以成球，气体推动它运动。红色指滴有酚酞的溶液变红。|4Na + O₂ → 2Na₂O（常温，新切面初期）　／　2Na + O₂ → Na₂O₂（燃烧）|Na₂O₂ 中氧为 −1 价。钠投入普通盐溶液，先考虑钠与水反应。|少量钠投入足量 CuSO₄ 水溶液，通常出现什么？|气泡和蓝色沉淀/只有红色铜析出/黄绿色气体|先生成 H₂ 和 NaOH，再发生 Cu²⁺ + 2OH⁻ → Cu(OH)₂↓。
+2|纯碱、小苏打与用量|CO₃²⁻ 先接一个 H⁺，再接一个才放气。|Na₂CO₃ 叫纯碱，NaHCO₃ 叫小苏打，二者都是盐。相同温度下通常前者溶解度较大，同物质的量浓度时前者碱性更强。后者受热容易分解。|CO₃²⁻ + H⁺ → HCO₃⁻　再有 HCO₃⁻ + H⁺ → CO₂↑ + H₂O|把稀盐酸逐滴加入大量纯碱溶液并搅拌，与把纯碱溶液滴入足量酸，初始现象不同。|Na₂CO₃ 固体中混少量 NaHCO₃，怎样除杂且不引入新杂质？|充分加热/用水洗涤/加入过量盐酸|2NaHCO₃ 受热生成 Na₂CO₃、CO₂ 和 H₂O。两种盐都溶于水，过量酸会消耗目标物。
+2|氯气、氯水与漂白|氯气有氧化性，湿润条件下要想到 HClO。|黄绿色的 Cl₂ 与水部分反应，新制氯水中有 Cl₂、HClO、H⁺、Cl⁻ 等。次氯酸是弱酸，有强氧化性，能漂白，见光容易分解。漂白粉有效成分是 Ca(ClO)₂。|Cl₂ + H₂O ⇌ HCl + HClO　／　2HClO → 2HCl + O₂↑（光照）|Cl⁻、Cl₂、ClO⁻ 中氯的化合价依次为 −1、0、+1。含氯清洁剂不能与酸性清洁剂混用。|向新制氯水中滴少量紫色石蕊溶液，典型现象是什么？|先红后褪色/只变蓝/一直呈红色|先因酸性变红，随后 HClO 氧化有色物质而褪色。
+2|物质的量与气体体积|先把已知量换成 mol，再按系数比计算。|n = m/M = N/Nₐ。摩尔质量 M 常用 g/mol，Nₐ 约为 6.02×10²³ mol⁻¹。气体还可用 n = V/Vₘ。相同温压下，气体体积之比等于物质的量之比。|标准状况下约 4.48 L O₂ 对应 4.48 ÷ 22.4 = 0.20 mol O₂，含 0.40 mol 氧原子。|22.4 L/mol 只适用于标准状况下近似理想的气体。先看温压和物态，再看问的是分子、原子还是离子。|标准状况下，11.2 L N₂ 约含多少个氮原子？|6.02×10²³/3.01×10²³/1.204×10²⁴|0.5 mol N₂ 中有 1 mol 氮原子。
+2|溶液配制与误差|c = n/V，V 是溶液体积，单位用 L。|按容量瓶规格计算，称量、溶解、冷却、转移、洗涤并合并洗液、定容、摇匀。接近刻度时改用胶头滴管，平视使凹液面最低处与刻度线相切。|配制 100 mL 1.00 mol/L NaCl 溶液，需 1.00 × 0.100 × 58.5 = 5.85 g NaCl。稀释前后 c₁V₁ = c₂V₂。|没洗烧杯会损失溶质，浓度偏低。容量瓶预先有少量蒸馏水通常无影响。定容超过刻度需重新配制。|定容时俯视刻度线，所得浓度如何？|偏高/偏低/无影响|俯视使实际液面低于刻度，体积偏小，溶质的量不变，所以浓度偏高。
+3|铁、亚铁盐与铁盐|看颜色猜价态，用试剂和转化验证。|铁粉呈黑色，块状纯铁呈银白色。Fe²⁺ 溶液常呈浅绿色，Fe³⁺ 溶液常呈黄色。Fe²⁺ 能被氧化，Fe³⁺ 可被铁粉还原。|Fe → Fe²⁺（稀盐酸）→ Fe³⁺（氧化）→ Fe²⁺（足量铁粉）|Fe(OH)₂ 白色沉淀在空气中迅速变灰绿色，最终变成红褐色 Fe(OH)₃。Fe₃O₄ 含 +2 和 +3 价铁。|FeCl₂ 溶液中混有少量 FeCl₃，选什么除杂？|足量铁粉后过滤/加入足量 NaOH/加入铜粉后过滤|Fe + 2Fe³⁺ → 3Fe²⁺，剩余铁粉可滤去。铜粉会引入 Cu²⁺，碱会使目标离子也沉淀。
+3|合金与铝的两性|合金看性能，铝的氧化物和氢氧化物看酸碱。|合金是含金属的混合物，硬度常比组成它的纯金属大，熔点常更低。生铁含碳量通常高于钢。铝表面致密的 Al₂O₃ 膜能保护内部金属。|Al(OH)₃ + 3H⁺ → Al³⁺ + 3H₂O　／　Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻|铝盐中逐滴加 NaOH 到过量，先沉淀后溶解。氨水是弱碱，过量时通常不能使该沉淀溶解。|从 Mg²⁺ 与 Al³⁺ 混合溶液中分离两者，加过量 NaOH 后主要沉淀是什么？|Mg(OH)₂/Al(OH)₃/两种沉淀都保留|Al(OH)₃ 溶于过量强碱，Mg(OH)₂ 保留。过滤后铝在滤液中。
+4|原子结构、核素与周期表|质子数决定元素，电子排布帮助定位。|质量数 A = 质子数 Z + 中子数 N。同一元素中质子数相同、中子数不同的原子互为同位素。中性原子中电子数等于质子数。|氯原子 Z = 17，电子分层为 2、8、7，所以在第三周期第ⅦA族。Cl⁻ 有 18 个电子。|同位素说的是原子，同素异形体说的是同一元素形成的不同单质，如 O₂ 和 O₃。|质量数为 37 的氯原子变成 Cl⁻ 后，中子数为多少？|20/18/17|37 − 17 = 20。得电子不会改变原子核。
+4|元素周期律与性质推断|先定位，再沿同一周期或主族比较。|同周期主族元素从左到右，原子半径一般减小，金属性减弱，非金属性增强。沿同主族向下，原子半径一般增大，金属性增强。比较时通常不含稀有气体。|第三周期中 Na、Mg、Al 的金属性依次减弱。Si、P、S、Cl 的非金属性依次增强，相应最高价氧化物对应水化物的酸性依次增强。|电子层结构相同时，核电荷数越大，离子半径越小。氢化物的热稳定性与水溶液酸性要分开。|O²⁻、Na⁺、Mg²⁺ 中哪个半径最大？|O²⁻/Na⁺/Mg²⁺|三者均为 10 个电子。O 的质子数最少，对电子吸引相对最弱。
+4|离子键与共价键|看粒子间靠什么结合。|阴阳离子间的静电作用形成离子键，原子间通过共用电子对形成共价键。同种原子间的共价键一般是非极性键，不同原子间一般为极性键。|NaOH 中 Na⁺ 与 OH⁻ 间为离子键，O 与 H 间为共价键。H₂O 中有两对成键电子，氧还保留两对孤电子。|离子化合物可以含共价键。NH₄Cl 全由非金属元素组成，也是离子化合物。|哪种物质同时含离子键和共价键？|Na₂O₂/NaCl/CO₂|Na⁺ 与 O₂²⁻ 之间有离子键，过氧根内部有 O—O 共价键。
+5|硫与二氧化硫|用 −2、0、+4、+6 串起硫的转化。|硫是淡黄色固体。SO₂ 是酸性氧化物，能与水、碱反应。+4 价硫处于中间价态，既能被氧化，也能被还原。|S → SO₂ → SO₃ → H₂SO₄。SO₂ 使酸性高锰酸钾褪色体现还原性，使品红褪色体现漂白性。|SO₂ 与某些有色物质形成不稳定的无色物质，受热可复色。SO₂ 和 CO₂ 都能使澄清石灰水变浑浊。|SO₂ 变成 SO₄²⁻ 时，硫元素发生什么变化？|被氧化，失去电子/被还原，得到电子/价态不变|+4 升到 +6，每个硫原子失去 2 个电子。SO₂ 在此反应中作还原剂。
+5|硫酸、硫酸根与酸雨|把酸性、吸水性、脱水性和强氧化性分开。|稀硫酸具有酸的通性。浓硫酸能吸收已有的水，也能使某些有机物中的氢氧按水的组成比例脱去。热浓硫酸能氧化铜。常温下铁、铝遇浓硫酸会钝化。|工业制酸中 SO₂ 在催化剂和加热条件下氧化成 SO₃。工业用浓硫酸吸收 SO₃ 以减少酸雾。|酸雨通常指 pH 小于 5.6 的降水。硫氧化物和氮氧化物都可能参与形成酸雨。|在常见无机盐溶液中检验 SO₄²⁻，先加稀盐酸无明显现象，再加什么？|BaCl₂ 溶液/稀硫酸/NaCl 溶液|先排除碳酸根等干扰。Ba²⁺ 与 SO₄²⁻ 生成白色 BaSO₄。加硫酸会引入待检离子。
+5|氮气、氮氧化物与硝酸|从价态和颜色追踪氮。|N₂ 分子内三键很强，通常较稳定。游离氮转化为化合态氮叫氮的固定。NO 无色，易被氧气氧化为红棕色 NO₂。硝酸有强氧化性，见光受热易分解。|N₂ → NO（放电）→ NO₂（遇 O₂）→ HNO₃（与水反应，同时生成 NO）|铜与浓硝酸主要生成 NO₂，与稀硝酸主要生成 NO。常温浓硝酸会使铁、铝钝化。|3 mol NO₂ 与足量水反应，不再通氧气，生成多少 mol 硝酸？|2 mol/3 mol/1 mol|3NO₂ + H₂O → 2HNO₃ + NO，另有三分之一的氮进入 NO。
+5|氨、铵盐与氮的循环|NH₃ 遇水显碱性，NH₄⁺ 遇强碱可放出 NH₃。|氨极易溶于水，密闭容器中气压迅速下降可形成喷泉。氨与酸反应生成铵盐。合成氨是人工固氮，植物可利用铵态氮和硝态氮。|NH₃ + H₂O ⇌ NH₃·H₂O ⇌ NH₄⁺ + OH⁻|铵态氮肥与强碱性物质混用会损失氮。NH₃ 是分子，NH₄⁺ 是离子，氨水是混合物。|检验铵盐时，题目中描述的气体使哪种试纸发生什么变化？|湿润红色石蕊试纸变蓝/干燥蓝色石蕊试纸变红/湿润红色石蕊试纸褪色|与强碱共热产生的 NH₃ 溶于试纸上的水，使局部溶液显碱性。
+5|硅与无机非金属材料|单质硅、二氧化硅、硅酸盐各有用途。|高纯硅是半导体，可制芯片和太阳能电池。SiO₂ 是石英主要成分，高纯 SiO₂ 用于光导纤维。玻璃、陶瓷、水泥是传统硅酸盐材料。SiC 和 Si₃N₄ 可作高性能陶瓷。|SiO₂ + 2NaOH → Na₂SiO₃ + H₂O　／　Na₂SiO₃ + 2HCl → H₂SiO₃↓ + 2NaCl|SiO₂ 是酸性氧化物，但不直接与水反应生成硅酸。硅酸钠水溶液俗称水玻璃。|盛 NaOH 溶液的玻璃瓶为什么常用橡胶塞？|避免生成硅酸盐使玻璃塞黏住/NaOH 遇玻璃必放出氢气/防止 NaOH 见光分解|强碱能缓慢与玻璃中的 SiO₂ 反应，产物有黏性。
+5|化学沉淀法与粗盐提纯|加试剂前写出杂质，加完还要写出新杂质。|Mg²⁺ 可用 OH⁻ 沉淀，SO₄²⁻ 可用 Ba²⁺ 沉淀，Ca²⁺ 和过量 Ba²⁺ 可用 CO₃²⁻ 沉淀。过滤之后再除去多余的碱和碳酸盐。|BaCl₂ 要先于 Na₂CO₃ 加入。NaOH 的顺序有一定灵活性。|先过滤再加酸。否则 CaCO₃ 等会被酸溶解，杂质回到滤液。|若先加 Na₂CO₃ 再加过量 BaCl₂，后续没再补碳酸钠，最易留下哪种新杂质？|Ba²⁺/Ag⁺/Fe³⁺|后加入的过量 Ba²⁺ 无法被彻底清除。去流程工坊可逐步检查每种离子的去向。`)
+
+const elements=rows(`
+11|Na|钠|+1|银白、质软、密度小。单质还原性强，Na⁺ 在水中很稳定。焰色为黄色。|Na → Na₂O₂ → NaOH → Na₂CO₃ → NaHCO₃|看见 Na₂O₂ 与水或 CO₂，想到放出 O₂。过氧化钠呈淡黄色。|2
+17|Cl|氯|−1、+1、+5、+7|Cl₂ 是黄绿色气体，有强氧化性。Cl⁻ 可用硝酸酸化的硝酸银检验。|Cl⁻ ← Cl₂ → HClO → ClO⁻|氯水兼有酸性和漂白性。白色 AgCl 不溶于稀硝酸。|2
+26|Fe|铁|+2、+3|单质有还原性。FeO 黑色，Fe₂O₃ 红棕色，Fe₃O₄ 黑色且有磁性。|Fe → Fe²⁺ ⇄ Fe³⁺ → Fe(OH)₃|Fe³⁺ 遇 SCN⁻ 显红色。Fe²⁺ 可先加 KSCN 无红色，再加适当氧化剂后变红来检验。|3
+13|Al|铝|+3|轻、导电、表面易形成保护膜。单质既能与稀盐酸反应也能与强碱水溶液反应放出 H₂。|Al³⁺ ⇄ Al(OH)₃ ⇄ [Al(OH)₄]⁻|白色胶状沉淀溶于过量强碱。写偏铝酸根时可按教材用 AlO₂⁻ 和 H₂O 表示相应产物。|3
+16|S|硫|−2、+4、+6|硫单质淡黄色，难溶于水。SO₂ 有还原性、氧化性和漂白性。|H₂S → S → SO₂ → SO₃ → H₂SO₄|含硫物质转化先标价态。SO₂ 使品红褪色，与使溴水褪色的原理不同。|5
+7|N|氮|−3、+2、+4、+5|N₂ 稳定。NH₃ 极易溶于水，NO 遇空气变红棕色。硝酸有强氧化性。|N₂ → NH₃ → NO → NO₂ → HNO₃|同是 −3 价，NH₃ 与 NH₄⁺ 转化不属于氧化还原。|5
+14|Si|硅|−4、+4|晶体硅是半导体。SiO₂ 硬、熔点高，难溶于水，可与强碱反应。|Si → SiO₂ → Na₂SiO₃ → H₂SiO₃|芯片选硅，光纤选二氧化硅。与 CO₂ 比较时留意能否直接与水反应。|5
+6|C|碳|−4、+2、+4|金刚石与石墨互为同素异形体。CO 具有还原性，CO₂ 是酸性氧化物。|C → CO → CO₂ ⇄ HCO₃⁻ ⇄ CO₃²⁻|石灰水遇少量 CO₂ 浑浊，过量又澄清，因为生成可溶的 Ca(HCO₃)₂。|2
+8|O|氧|−2、−1|O₂ 常作氧化剂。O₃ 与 O₂ 互为同素异形体。过氧化物中 O 为 −1 价。|O₂ → H₂O　或　H₂O₂ → O₂|H₂O₂ 在酸性条件可将 Fe²⁺ 氧化为 Fe³⁺，产物有水，能减少新杂质。|1
+1|H|氢|+1、−1|H₂ 密度小、有还原性。与活泼金属形成的 NaH 中 H 为 −1 价。|H₂ → H₂O　／　H⁺ + OH⁻ → H₂O|见酸先考虑 H⁺，再看酸根有无特殊氧化性。氢有氕、氘、氚三种核素。|1
+12|Mg|镁|+2|银白色轻金属，燃烧发出耀眼白光，生成白色 MgO。Mg(OH)₂ 难溶。|Mg → MgO → MgCl₂ → Mg(OH)₂|海水提镁时用碱富集 Mg²⁺。最终电解的是熔融无水 MgCl₂。|3
+20|Ca|钙|+2|CaO 是生石灰，遇水放热生成熟石灰 Ca(OH)₂。CaCO₃ 是石灰石主要成分。|CaCO₃ → CaO → Ca(OH)₂ → CaCO₃|石灰乳是悬浊液，澄清石灰水是溶液。常用 CO₃²⁻ 除 Ca²⁺。|1
+29|Cu|铜|+1、+2|紫红色，导电性好。CuO 黑色，Cu(OH)₂ 蓝色，含水 Cu²⁺ 溶液常呈蓝色。|Cu → CuO → Cu²⁺ → Cu(OH)₂|铜和稀盐酸通常不反应，能被 Fe³⁺、硝酸和热浓硫酸氧化。|3
+19|K|钾|+1|与钠同主族，金属性比钠强。常见钾盐可溶于水。|K → K⁺　／　KOH → KCl|焰色为紫色，透过蓝色钴玻璃观察可减少钠黄光干扰。焰色属于物理性质。|4
+56|Ba|钡|+2|BaSO₄、BaCO₃ 都是白色难溶物。BaCO₃ 能被稀盐酸溶解，BaSO₄ 不能。|Ba²⁺ → BaSO₄ 或 BaCO₃|在粗盐提纯中先除 SO₄²⁻，再用碳酸钠除过量 Ba²⁺。|5
+47|Ag|银|+1|单质导电性好，活动性弱。AgCl 白色，AgBr 淡黄色，AgI 黄色。|Ag⁺ → AgCl　／　Ag⁺ → Ag|检验 Cl⁻ 时不能用盐酸酸化，否则会带入待检离子。|2
+35|Br|溴|−1、+1、+5|Br₂ 常温为深红棕色液体，溴水常呈橙色。氧化性介于 Cl₂ 和 I₂ 之间。|Br⁻ → Br₂ → Br⁻|Cl₂ 能将 Br⁻ 氧化为 Br₂。比较单质氧化性时考虑同主族趋势。|4
+53|I|碘|−1、+5、+7|I₂ 是紫黑色固体，易升华，蒸气呈紫色。I⁻ 还原性较强。|I⁻ → I₂ → I⁻|含碘单质的碘液遇淀粉显蓝色，只有 I⁻ 时不会出现这种蓝色。|4
+15|P|磷|−3、+3、+5|红磷和白磷互为同素异形体。最高价氧化物对应的水化物是 H₃PO₄。|P → P₂O₅ → H₃PO₄|同周期非金属性 P 小于 S，磷酸的酸性弱于硫酸。|4
+9|F|氟|−1|非金属性最强，单质氧化性很强。在化合物中氟总为 −1 价。|F₂ → F⁻|HF 热稳定性很强，但其水溶液是弱酸。|4`)
+const eqs=rows(`
+Na|钠与水|2Na + 2H₂O → 2NaOH + H₂↑|放热，溶液显碱性
+Na|钠在空气中缓慢氧化|4Na + O₂ → 2Na₂O|常温，初期白色
+Na|钠燃烧|2Na + O₂ → Na₂O₂|点燃，淡黄色固体
+Na|氧化钠与水|Na₂O + H₂O → 2NaOH|碱性氧化物
+Na|过氧化钠与水|2Na₂O₂ + 2H₂O → 4NaOH + O₂↑|生成碱并放出氧气
+Na|过氧化钠供氧|2Na₂O₂ + 2CO₂ → 2Na₂CO₃ + O₂|吸收二氧化碳
+Na|纯碱变小苏打|Na₂CO₃ + CO₂ + H₂O → 2NaHCO₃|水溶液中
+Na|小苏打分解|2NaHCO₃ → Na₂CO₃ + CO₂↑ + H₂O|加热
+Na|碳酸氢根与酸|HCO₃⁻ + H⁺ → CO₂↑ + H₂O|产生气泡
+Na|碳酸氢根与碱|HCO₃⁻ + OH⁻ → CO₃²⁻ + H₂O|转为正盐
+Na|碳酸钠与足量酸|CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O|酸不足时考虑分步
+Cl|氯气与水|Cl₂ + H₂O ⇌ HCl + HClO|可逆，产生次氯酸
+Cl|次氯酸分解|2HClO → 2HCl + O₂↑|光照
+Cl|氯气与碱|Cl₂ + 2NaOH → NaCl + NaClO + H₂O|冷、稀碱液，氯同时升价和降价
+Cl|漂白粉原理|2Cl₂ + 2Ca(OH)₂ → CaCl₂ + Ca(ClO)₂ + 2H₂O|石灰乳，工业原理
+Cl|次氯酸钙转化|Ca(ClO)₂ + CO₂ + H₂O → CaCO₃↓ + 2HClO|少量 CO₂，生成弱酸
+Cl|氯离子检验|Ag⁺ + Cl⁻ → AgCl↓|白色，不溶于稀硝酸
+Cl|卤素置换|Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂|Cl₂ 氧化性强于 Br₂
+Cl|卤素氧化性比较|Br₂ + 2I⁻ → 2Br⁻ + I₂|Br₂ 氧化性强于 I₂
+Fe|铁与氧气|3Fe + 2O₂ → Fe₃O₄|点燃，黑色固体
+Fe|铁与氯气|2Fe + 3Cl₂ → 2FeCl₃|点燃，棕褐色烟
+Fe|铁与水蒸气|3Fe + 4H₂O(g) → Fe₃O₄ + 4H₂|高温
+Fe|铁与稀盐酸|Fe + 2H⁺ → Fe²⁺ + H₂↑|非氧化性酸
+Fe|置换铜|Fe + Cu²⁺ → Fe²⁺ + Cu|析出红色固体
+Fe|铁粉除铁离子|Fe + 2Fe³⁺ → 3Fe²⁺|保护亚铁盐
+Fe|蚀刻铜板|Cu + 2Fe³⁺ → Cu²⁺ + 2Fe²⁺|铜被氧化
+Fe|氧化亚铁离子|2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻|浅绿色变黄色
+Fe|双氧水氧化|2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O|酸性条件
+Fe|氧化铁酸浸|Fe₂O₃ + 6H⁺ → 2Fe³⁺ + 3H₂O|铁进入溶液
+Fe|氢氧化亚铁沉淀|Fe²⁺ + 2OH⁻ → Fe(OH)₂↓|初为白色
+Fe|氢氧化亚铁氧化|4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃|白色迅速变灰绿，最后红褐色
+Fe|氢氧化铁沉淀|Fe³⁺ + 3OH⁻ → Fe(OH)₃↓|红褐色
+Fe|氢氧化铁分解|2Fe(OH)₃ → Fe₂O₃ + 3H₂O|加热
+Fe|高炉炼铁总反应之一|Fe₂O₃ + 3CO → 2Fe + 3CO₂|高温，CO 作还原剂
+Al|铝与酸|2Al + 6H⁺ → 2Al³⁺ + 3H₂↑|稀盐酸等
+Al|铝与强碱|2Al + 2OH⁻ + 6H₂O → 2[Al(OH)₄]⁻ + 3H₂↑|铝失电子，水中氢得电子
+Al|氧化铝与酸|Al₂O₃ + 6H⁺ → 2Al³⁺ + 3H₂O|两性氧化物
+Al|氧化铝与碱|Al₂O₃ + 2OH⁻ + 3H₂O → 2[Al(OH)₄]⁻|强碱溶液
+Al|铝盐与氨水|Al³⁺ + 3NH₃·H₂O → Al(OH)₃↓ + 3NH₄⁺|白色胶状沉淀
+Al|氢氧化铝与酸|Al(OH)₃ + 3H⁺ → Al³⁺ + 3H₂O|沉淀溶解
+Al|氢氧化铝与碱|Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻|过量强碱
+S|硫燃烧|S + O₂ → SO₂|点燃，产物主要是 SO₂
+S|铁与硫|Fe + S → FeS|加热，铁为 +2 价
+S|二氧化硫与水|SO₂ + H₂O ⇌ H₂SO₃|生成弱酸
+S|吸收二氧化硫|SO₂ + 2OH⁻ → SO₃²⁻ + H₂O|碱足量
+S|二氧化硫的氧化性|SO₂ + 2H₂S → 3S↓ + 2H₂O|水溶液中，出现淡黄色沉淀
+S|二氧化硫的还原性|SO₂ + Br₂ + 2H₂O → H₂SO₄ + 2HBr|溴水褪色
+S|接触法制硫酸|2SO₂ + O₂ ⇌ 2SO₃|催化剂、加热，可逆
+S|三氧化硫与水|SO₃ + H₂O → H₂SO₄|工业上避免直接用水吸收
+S|铜与浓硫酸|Cu + 2H₂SO₄(浓) → CuSO₄ + SO₂↑ + 2H₂O|加热，体现酸性与强氧化性
+S|硫酸根检验|Ba²⁺ + SO₄²⁻ → BaSO₄↓|白色，稀盐酸酸化后检验
+N|合成氨|N₂ + 3H₂ ⇌ 2NH₃|高温、高压、催化剂
+N|自然固氮|N₂ + O₂ → 2NO|放电或高温
+N|氨催化氧化|4NH₃ + 5O₂ → 4NO + 6H₂O|催化剂、加热
+N|一氧化氮氧化|2NO + O₂ → 2NO₂|无色变红棕色
+N|二氧化氮与水|3NO₂ + H₂O → 2HNO₃ + NO|NO 还可循环氧化
+N|铜与浓硝酸|Cu + 4HNO₃(浓) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O|产生红棕色气体
+N|铜与稀硝酸|3Cu + 8HNO₃(稀) → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O|无色气体遇空气变红棕色
+N|硝酸分解|4HNO₃ → 4NO₂↑ + O₂↑ + 2H₂O|光照或受热
+N|氨遇氯化氢|NH₃ + HCl → NH₄Cl|两气体相遇出现白烟
+N|铵根检验|NH₄⁺ + OH⁻ → NH₃↑ + H₂O|加热，气体使湿润红色石蕊试纸变蓝
+N|氯化铵分解|NH₄Cl → NH₃↑ + HCl↑|加热，冷处重新化合
+Si|二氧化硅与碱|SiO₂ + 2OH⁻ → SiO₃²⁻ + H₂O|强碱溶液
+Si|制硅酸|SiO₃²⁻ + 2H⁺ → H₂SiO₃↓|胶状沉淀
+Si|粗硅制取|SiO₂ + 2C → Si + 2CO↑|高温
+Si|制玻璃的反应|SiO₂ + Na₂CO₃ → Na₂SiO₃ + CO₂↑|高温
+Si|制玻璃的反应|SiO₂ + CaCO₃ → CaSiO₃ + CO₂↑|高温
+其他|沉镁|Mg²⁺ + 2OH⁻ → Mg(OH)₂↓|白色沉淀
+其他|沉钙|Ca²⁺ + CO₃²⁻ → CaCO₃↓|白色沉淀
+其他|除过量钡|Ba²⁺ + CO₃²⁻ → BaCO₃↓|白色沉淀
+其他|石灰水变浑浊|Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O|少量二氧化碳
+其他|浑浊消失|CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂|继续通入过量 CO₂
+其他|中和反应|H⁺ + OH⁻ → H₂O|强酸与强碱，如盐酸和氢氧化钠
+其他|镁与二氧化碳|2Mg + CO₂ → 2MgO + C|点燃，生成白色和黑色固体`)
+
+const ops=rows(`
+粉碎与搅拌|加快浸出|粉碎增大固液接触面积，搅拌让反应物充分接触，使单位时间内更多目标物进入溶液。|矿石粉碎能否改变理论产量？|原料组成和质量不变，完全反应的理论产量不变。
+酸浸与碱浸|让需要的成分进入溶液|酸浸常把金属氧化物转为可溶盐。碱浸可利用 Al₂O₃ 等能溶于强碱的性质。|含 SiO₂ 的 Fe₂O₃ 用稀盐酸浸取，渣是什么？|SiO₂ 留在滤渣，铁以 Fe³⁺ 进入滤液。
+加热与控温|兼顾反应速度和稳定性|适当升温通常加快反应。温度过高时，可能使易挥发物损失或不稳定试剂分解。|用 H₂O₂ 氧化 Fe²⁺ 时，温度过高有何影响？|H₂O₂ 更易分解，有效用量减少，可能使氧化不充分。
+氧化或还原|改变价态，便于后续分离|找出试剂前后元素的化合价，说明把谁变成了谁，为什么新价态更合适。|为什么除铁时先把 Fe²⁺ 氧化为 Fe³⁺？|Fe³⁺ 在较低 pH 就能形成氢氧化物沉淀，更容易与其他金属离子分开。
+调 pH|选择性沉淀|用题给的数据找区间。下限取杂质完全沉淀值，上限严格小于目标开始沉淀值。|杂质在 pH 3.2 沉淀完全，目标在 5.0 开始沉淀，如何选？|3.2 ≤ pH ＜ 5.0。例如取 4.0。太高会损失产品。
+加过量试剂|让待除离子充分反应|过量有助于除尽杂质。再检查过量试剂能否在下一步消除。|除硫酸根为什么先加过量 BaCl₂ 再加 Na₂CO₃？|Ba²⁺ 使 SO₄²⁻ 充分沉淀，过量 Ba²⁺ 再由 CO₃²⁻ 沉淀。
+过滤与趁热过滤|分开难溶固体与液体|普通过滤时滤纸紧贴漏斗内壁，滤纸边缘低于漏斗口，液面低于滤纸边缘。玻璃棒引流，漏斗下端紧靠烧杯内壁。|为何热溶液中有不溶物时有时要求趁热过滤？|避免目标晶体因冷却提前析出，跟滤渣一起损失。过滤不能直接除去溶解的离子。
+洗涤沉淀|除去附着的母液和可溶性杂质|向过滤器中的沉淀加入适量洗液，待流尽后重复。选择对产品溶解度小且不与产品反应的洗液。|如何证明沉淀表面附着的 Cl⁻ 已基本洗净？|取最后一次洗液，加稀硝酸和硝酸银溶液，无白色沉淀。不能直接检验沉淀本身。
+蒸发结晶|减少溶剂使晶体析出|适合溶解度随温度变化小、受热稳定的物质，如 NaCl。玻璃棒搅拌有助于均匀受热，防止局部过热造成飞溅。|蒸发食盐水何时停止加热？|有较多固体析出时停止加热，利用余热蒸干。
+蒸发浓缩与冷却结晶|利用溶解度差提纯|先减少溶剂，再降温让溶解度明显减小的产品析出，过滤、洗涤、干燥。|从含少量 NaCl 的 KNO₃ 溶液提纯 KNO₃，怎样结晶？|蒸发浓缩后冷却结晶，KNO₃ 溶解度随温度降低而明显下降，多数 NaCl 留在母液中。
+干燥与灼烧|除水或使固体发生转化|干燥一般去掉附着的水。灼烧可使氢氧化物等分解成氧化物。看目标产物是否要保留结晶水。|CuSO₄·5H₂O 晶体为什么不能强热干燥？|会失去结晶水，改变产品组成。若求恒重，要重复加热、冷却、称量至质量基本不变。
+循环利用与尾气处理|节约原料，减少排放|顺着返回箭头找同一种物质，说明回用到哪一步。尾气处理要结合气体性质，防止污染。|制硝酸时 NO₂ 与水反应放出的 NO 有什么用途？|可重新氧化成 NO₂ 再吸收，提高氮的利用率。NO 不宜直接用水吸收。
+配液与定容|把溶液总体积固定下来|玻璃棒在溶解时搅拌、转移时引流，洗液也转入容量瓶，防止损失溶质。定容后盖塞反复倒转摇匀。|摇匀后液面低于刻度，还要加水吗？|不用。少量液体附在瓶颈和塞上，再加水会使浓度偏低。
+分液、萃取与蒸馏|按互溶性和沸点差分离|分液用于互不相溶的液体。萃取利用溶质在两种互不相溶的溶剂中溶解度的差异。蒸馏利用挥发性差异并冷凝收集。|若要从盐水中得到纯水，该收集什么？|蒸馏收集冷凝水。蒸发结晶主要收集的是盐。`)
+const flows=[
+['粗盐提纯','基础','粗盐含泥沙、MgCl₂、CaCl₂ 和 Na₂SO₄。请得到较纯的 NaCl 晶体。为便于追踪，按高中题常用模型，忽略微溶等次要影响。','水（待溶解）','泥沙和粗盐',rows(`
+溶解|泥沙混在粗盐中，怎样先把它分开？|加水溶解，过滤，保留滤液/直接过滤干燥粗盐/溶解后丢弃滤液|NaCl 溶于水，泥沙不溶。滤液仍含可溶性杂质。|Na⁺、Cl⁻、Mg²⁺、Ca²⁺、SO₄²⁻|泥沙已滤除
+除镁|本路线先除 Mg²⁺，选哪种过量试剂，能避免带入新种类的金属离子？|NaOH 溶液/KOH 溶液/NaCl 溶液|Mg²⁺ + 2OH⁻ → Mg(OH)₂↓。KOH 会带入难除的 K⁺，NaCl 不能使 Mg²⁺ 沉淀。|Na⁺、Cl⁻、Ca²⁺、SO₄²⁻、过量 OH⁻|Mg(OH)₂
+除硫酸根|下一步先除 SO₄²⁻，选什么试剂？|过量 BaCl₂ 溶液/过量 Ba(NO₃)₂ 溶液/过量 NaCl 溶液|Ba²⁺ + SO₄²⁻ → BaSO₄↓。选氯化钡能避免引入 NO₃⁻。记得还有过量 Ba²⁺。|Na⁺、Cl⁻、Ca²⁺、OH⁻、过量 Ba²⁺|Mg(OH)₂、BaSO₄
+除钙钡|哪一种试剂能同时除去 Ca²⁺ 和多余的 Ba²⁺？|过量 Na₂CO₃ 溶液/过量 Na₂SO₄ 溶液/适量稀盐酸|Ca²⁺、Ba²⁺ 均能与 CO₃²⁻ 生成难溶碳酸盐。Na₂SO₄ 会重新引入硫酸根。|Na⁺、Cl⁻、OH⁻、过量 CO₃²⁻|Mg(OH)₂、BaSO₄、CaCO₃、BaCO₃
+分离|现在能否直接加酸去掉过量的碱？|先过滤，收集滤液/先加酸，再过滤/直接蒸发全部混合物|酸会使 Mg(OH)₂、CaCO₃、BaCO₃ 溶解，杂质又回到水中。分出沉淀后再处理滤液。|Na⁺、Cl⁻、OH⁻、CO₃²⁻|四种沉淀已滤除
+调酸碱|如何同时除去滤液中的 OH⁻ 和 CO₃²⁻？|加入适量稀盐酸/加入适量稀硫酸/再过滤一次|H⁺ + OH⁻ → H₂O。2H⁺ + CO₃²⁻ → CO₂↑ + H₂O。盐酸带入的 Cl⁻ 是目标盐的组成。|Na⁺、Cl⁻|无沉淀
+结晶|NaCl 的溶解度受温度影响较小，最后选什么操作？|蒸发结晶/仅冷却至室温/分液|减少溶剂使盐析出。答题时可补上出现较多固体后停止加热，利用余热蒸干。|水分蒸发|NaCl 晶体`)],
+['从海水中提镁','基础','浓缩海水中有大量 Na⁺、Cl⁻ 和少量 Mg²⁺。用石灰乳富集镁，最终制得金属镁。','Na⁺、Mg²⁺、Cl⁻ 等','无沉淀',rows(`
+沉镁|加入石灰乳，利用什么性质把镁集中起来？|Mg(OH)₂ 难溶于水/MgCl₂ 难溶于水/镁单质能从海水自行析出|Mg²⁺ + 2OH⁻ → Mg(OH)₂↓。把分散的镁离子转为可分离的沉淀。|Na⁺、Cl⁻、Ca²⁺ 等|Mg(OH)₂ 为主
+过滤|目标镁元素去了哪里？|滤渣，需洗涤/滤液，直接蒸发/两边都丢弃|洗去沉淀表面附着的可溶性盐，减少后续杂质。这里要保留固体。|洗液与滤液分出|洗过的 Mg(OH)₂
+转盐|要得到 MgCl₂ 溶液，应向滤渣加入什么？|适量盐酸/硫酸/氯化钠溶液|Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O。盐酸既能提供 H⁺，又能提供目标阴离子。|Mg²⁺、Cl⁻|无沉淀
+取镁|题给条件为已获得无水 MgCl₂，工业上下一步是什么？|电解熔融 MgCl₂/电解 MgCl₂ 水溶液取镁/加入铁粉置换镁|熔融电解时 Mg²⁺ 得电子成为 Mg。水溶液中阴极主要放出 H₂，铁也不能置换出镁。无水盐的制备需专门脱水工艺。|熔盐电解|金属镁（冷却后）`)],
+['从含铜废液中除铁','进阶','简化题设：酸性 CuSO₄ 溶液含 Fe²⁺。已知 Fe³⁺ 在 pH 3.2 时沉淀完全，Cu²⁺ 在 pH 5.0 开始沉淀。目标是蓝色 CuSO₄·5H₂O 晶体。','Cu²⁺、Fe²⁺、H⁺、SO₄²⁻','无沉淀',rows(`
+氧化|先加入适量 H₂O₂ 的作用是什么？|把 Fe²⁺ 氧化为 Fe³⁺/把 Cu²⁺ 还原成铜/补充硫酸根|2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O。利用 Fe³⁺ 在较低 pH 就能沉淀的性质除铁。|Cu²⁺、Fe³⁺、H⁺、SO₄²⁻|无沉淀
+调节|用 CuO 消耗酸，按题给数据调到哪个 pH 最合适？|4.0/2.0/6.0|3.2 ≤ pH ＜ 5.0。过低则铁沉不完全，过高则损失铜。CuO + 2H⁺ → Cu²⁺ + H₂O，不带入新金属离子。|主要为 Cu²⁺、SO₄²⁻|红褐色 Fe(OH)₃
+分离|下一步过滤，准备结晶的是哪一部分？|蓝色滤液/红褐色滤渣/未过滤的混合物|铜留在滤液中，铁进入滤渣。若混合物中有剩余 CuO，也会在过滤时除去。|Cu²⁺、SO₄²⁻|滤渣已分出
+结晶|要保留结晶水，采用哪条路线？|蒸发浓缩、冷却结晶、过滤、洗涤、低温干燥/直接强热至完全干燥/只过滤清液|浓缩后冷却使晶体析出，用少量冷水快速洗涤，减少溶解损失，避免强热失去结晶水。|少量母液分出|CuSO₄·5H₂O
+计算|若原液含 0.20 mol Cu²⁺，调 pH 又溶入 0.02 mol CuO，最终得到 44 g 晶体。晶体摩尔质量取 250 g/mol，铜回收率按全部投入铜计算是多少？|80%/88%/100%|投入铜为 0.22 mol，理论质量为 0.22 × 250 = 55 g，回收率 44 ÷ 55 × 100% = 80%。别漏掉 CuO 中的铜。|结晶母液|44 g 蓝色晶体`)],
+['铁矿制氧化铁','进阶','某矿粉含 Fe₂O₃ 和不溶于稀盐酸的 SiO₂。用浸出、沉淀、灼烧法制纯 Fe₂O₃。','尚未浸出','Fe₂O₃、SiO₂',rows(`
+预处理|粉碎矿石的主要目的是什么？|增大接触面积，加快浸出/提高铁的理论质量/使 SiO₂ 自动分解|反应物接触更充分，有限时间内可提高浸出率。原料中铁元素的总量不变。|尚未浸出|细矿粉
+酸浸|加入足量稀盐酸，发生哪个主要反应？|Fe₂O₃ + 6H⁺ → 2Fe³⁺ + 3H₂O/Fe₂O₃ + 4H⁺ → 2Fe²⁺ + 2H₂O/SiO₂ + H₂O → H₂SiO₃|氧化铁中铁为 +3 价，酸浸过程中没有还原剂。配平时用 6 个 H⁺ 结合 3 个氧。|Fe³⁺、Cl⁻、H⁺|SiO₂
+过滤|过滤后该对哪一部分继续操作？|滤液/滤渣/矿石原料|沿铁元素追踪。此时 Fe³⁺ 在溶液中，SiO₂ 为不溶性滤渣。|Fe³⁺、Cl⁻、H⁺|SiO₂ 已滤除
+沉铁|向滤液中加入足量 NaOH，生成哪种沉淀？|红褐色 Fe(OH)₃/白色 Fe(OH)₂/黑色 Fe₃O₄|OH⁻ 先中和多余的酸，再发生 Fe³⁺ + 3OH⁻ → Fe(OH)₃↓。|Na⁺、Cl⁻ 等|Fe(OH)₃
+洗涤|过滤、洗涤后，如何检验可溶性氯化物是否基本洗净？|取最后一次洗液，稀硝酸酸化后加 AgNO₃/在原滤液中加 AgNO₃/给洗液加盐酸后再加 AgNO₃|最后一次洗液无白色沉淀说明基本洗净。原滤液本就含 Cl⁻，盐酸也会引入 Cl⁻。|最后一次洗液|洗净的 Fe(OH)₃
+灼烧|哪条方程式表示最后一步？|2Fe(OH)₃ → Fe₂O₃ + 3H₂O/Fe(OH)₃ → FeO + H₂O/Fe(OH)₃ → Fe + O₂|灼烧使氢氧化物分解。铁的价态保持 +3，2 mol 氢氧化铁对应 1 mol 氧化铁。|水以蒸气逸出|红棕色 Fe₂O₃`)]
+]
+
+const formulas=rows(`
+氯化钠|Na|1|Cl|1
+氯化镁|Mg|2|Cl|1
+氯化铝|Al|3|Cl|1
+氧化铝|Al|3|O|2
+氢氧化钙|Ca|2|OH|1
+氢氧化铁|Fe|3|OH|1
+氢氧化亚铁|Fe|2|OH|1
+硫酸钠|Na|1|SO₄|2
+硫酸铝|Al|3|SO₄|2
+硫酸铁|Fe|3|SO₄|2
+硫酸亚铁|Fe|2|SO₄|2
+硫酸铵|NH₄|1|SO₄|2
+硝酸铜|Cu|2|NO₃|1
+硝酸银|Ag|1|NO₃|1
+碳酸钙|Ca|2|CO₃|2
+碳酸钠|Na|1|CO₃|2
+碳酸氢钠|Na|1|HCO₃|1
+次氯酸钙|Ca|2|ClO|1
+磷酸钙|Ca|2|PO₄|3
+碳酸铵|NH₄|1|CO₃|2
+氯化铁|Fe|3|Cl|1
+氯化亚铁|Fe|2|Cl|1
+硝酸铵|NH₄|1|NO₃|1
+硫酸铜|Cu|2|SO₄|2`)
+const balances=rows(`
+钠与水|Na H₂O|NaOH H₂|2221|先让氢气的两个氢有来源，水与 NaOH 的个数相同。
+铁与氧气|Fe O₂|Fe₃O₄|321|右侧每个 Fe₃O₄ 需要 3 个铁和 4 个氧。
+过氧化钠供氧|Na₂O₂ CO₂|Na₂CO₃ O₂|2221|左侧每组多出 1 个氧，凑成 1 个 O₂ 需要两组。
+小苏打受热|NaHCO₃|Na₂CO₃ CO₂ H₂O|2111|先配钠，再核对碳和氢。
+铝与稀盐酸|Al HCl|AlCl₃ H₂|2623|氯要成 3 的倍数，氢要成 2 的倍数，取最小公倍数 6。
+氢氧化亚铁被氧化|Fe(OH)₂ O₂ H₂O|Fe(OH)₃|4124|每个铁还缺 1 个 OH。补 4 个 OH 要用 2 个水和 1 个氧气。
+氨的催化氧化|NH₃ O₂|NO H₂O|4546|氮守恒，再配氢，最后让氧原子总数为偶数。
+二氧化氮与水|NO₂ H₂O|HNO₃ NO|3121|先设 1 个水，对应 2 个硝酸，再数氮和氧。
+铜与稀硝酸|Cu HNO₃|Cu(NO₃)₂ NO H₂O|38324|Cu 失 2 个电子，生成 NO 的 N 得 3 个电子。先配 3 个 Cu 和 2 个 NO。
+高温炼铁|Fe₂O₃ CO|Fe CO₂|1323|每个 CO 带走一个氧，Fe₂O₃ 一共提供三个氧。`)
+const pairs=rows(`
+Fe³⁺ 遇碱|红褐色沉淀
+Cu²⁺ 遇碱|蓝色沉淀
+Fe²⁺ 遇碱后暴露空气|白 → 灰绿 → 红褐
+氯水漂白的主要成分|HClO
+Na 的焰色|黄色火焰
+K 的焰色|紫色火焰
+NO 遇空气|无色变红棕色
+SO₂ 通入品红|褪色，加热可复色
+碘液遇淀粉|显蓝色
+过滤|分离难溶固体与液体
+洗涤沉淀|除去附着母液
+粉碎矿石|增大固液接触面积
+过量 BaCl₂ 除杂|沉淀 SO₄²⁻
+过量 Na₂CO₃ 除杂|除去 Ca²⁺ 和 Ba²⁺
+盐酸处理粗盐滤液|除 OH⁻ 和 CO₃²⁻
+高纯硅|芯片
+二氧化硅|光导纤维
+过氧化钠|供氧剂`)
+const menus={home:['map','学习地图'],focus:['target','考点自测'],elements:['atom','元素图鉴'],library:['book','化学式与反应'],observe:['flask','反应观察室'],flow:['flow','流程工坊'],ops:['log','操作速查'],games:['game','闯关游戏'],review:['log','错题本']}
+const palette=['#def5e9,#096d52','#e1effe,#225da1','#ffefd1,#995410','#eee7ff,#6845a6','#dff4f5,#146d7c']
+const tint=i=>{let [t,c]=palette[i%5].split(',');return `style="--t:${t};--c:${c}"`}
+const btn=(s,f,c='primary')=>`<button class="${c}" onclick="${f}">${s}</button>`
+const back=(p,label=menus[p][1])=>btn(ico('back')+label,`go('${p}')`,'ghost back')
+const head=(s,p='')=>`<div class="heading"><h1>${s}</h1><p>${p}</p></div>`
+const section=(s,side='')=>`<div class="section between"><h2>${s}</h2>${side}</div>`
+const tile=(i,s,p,f)=>btn(art(i)+ico('up')+`<h3>${s}</h3><p>${p}</p>`,f,'tile')
+const norm=s=>s.replace(/[₀-₉]/g,x=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(x)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(x)).replace(/⁺/g,'+').replace(/[⁻−]/g,'-').toLowerCase().replace(/\s/g,'')
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let state={done:{},wrong:{},steps:{}},saved=true
+try{Object.assign(state,JSON.parse(localStorage.getItem('chem-room-v1')))}catch{saved=false}
+let page='home',idx=0,step=0,reviewing='',key='',mode=0,filter='全部',input='',val=[],deck=[],selected=-1,matched=[],misses=[],tries=0,answerOrder=[],finished=false
+const count=()=>Object.keys(state.done).length
+const all=lessons.length+flows.reduce((n,f)=>n+f[5].length,0)+formulas.length+balances.length+pairs.length/3
+function save(){try{localStorage.setItem('chem-room-v1',JSON.stringify(state))}catch{saved=false}chromeUI()}
+function mark(k,ok){if(ok){state.done[k]=true;delete state.wrong[k]}else state.wrong[k]=true;save()}
+function group(){return ({lesson:'home',hard:'flow',deep:'flow',written:'flow',bench:'flow',mystery:'games',relay:'games',play:'flow',build:'games',balance:'games',match:'games'})[page]||page}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('aside').classList.contains('expanded'))mobileNav()})
+function chromeUI(){
+$('.brand').innerHTML='<i>'+ico('flask')+'</i>化学自习室'
+$('nav').innerHTML=Object.entries(menus).map(([k,[i,s]],n)=>(n===0?'<small>知识梳理</small>':n===4?'<small>动手练习</small>':'')+btn(ico(i)+s+(k==='review'&&(Object.keys(state.wrong).length+Object.keys(dataPlus().miss).length)?`<b class="push">${Object.keys(state.wrong).length+Object.keys(dataPlus().miss).length}</b>`:''),`go('${k}')`,group()===k?'on':'')).join('')
+$('.sidefoot').innerHTML=`<div class="between">基础练习 <b>${Math.round(count()*100/all)}%</b></div><div class="track"><i style="width:${count()*100/all}%"></i></div><small>已完成 ${count()} / ${all} 个练习<br>进阶挑战 ${Object.keys(dataPlus().pass).length} / 34</small>${saved?'':'<br>进度仅本次有效'}`
+$('.top').innerHTML=`<h2>${menus[group()][1]}</h2><div class="row">${btn(ico('search')+'搜索知识点、化学式<kbd>Ctrl K</kbd>','searchOpen()','search')}<span class="row score" title="每道基础练习首次答对获得一颗星">${ico('star')} ${count()} 颗星</span></div>`
+}
+function go(p,i=0,s=0,r=''){
+$('aside').classList.remove('expanded');$('.mobilemenu').innerHTML=ico('menu')+'导航';$('.mobilemenu').setAttribute('aria-expanded',false)
+page=p;idx=i;step=s;reviewing=r;input='';filter='全部';mode=p==='library'?i:0;finished=false;answerOrder=[];val=p==='balance'?Array(balances[i][3].length).fill(1):[1,1]
+if(p==='deep')deepInit();if(p==='bench'){newBench();resumeBench()}if(p==='mystery')newCase();if(p==='relay')newRoute();if(p==='match'){deck=shuffle(Array.from({length:6},(_,j)=>6*i+j));selected=-1;matched=[];misses=[];tries=0}
+chromeUI();render();window.scrollTo(0,0);$('nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function render(){main.classList.toggle('mainlab',page==='bench');main.innerHTML=({home,focus:focusPage,hard:hardHub,deep:deepPage,written,observe,bench,mystery,relay:cardsGame,lesson,elements:elementView,library,ops:opView,flow:flowView,play,games,build,balance,match,review})[page]()}
+function home(){return `<div class="hero">${heroArt}<div class="badge">${ico('target')} 虚拟实验 · 粗盐提纯</div><h1>从一杯粗盐水开始</h1><p>动手选试剂、装滤纸、取滤液，追踪每种离子的去向。</p>${btn((dataPlus().benches?.[0]?'继续上次实验 ':'进入实验台 ')+ico('arrow'),"go('bench',0)")}　${btn('先看分步例题',"startFlow(0)",'outline')}</div>
+${deskHome()}<div class="homebottom"><div>
+${section('章节路线','<small>人教版 · 必修一全册 + 必修二第五章</small>')}<div class="stack">${chapters.map(([title,desc],i)=>{
+let list=lessons.map((l,n)=>[l,n]).filter(([l])=>l[0]==i+1),num=list.filter(([,n])=>state.done['l'+n]).length
+return `<details class="chapter"><summary><span class="num" ${tint(i)}>0${i+1}</span><div><h3>${title}</h3><small>${desc}</small></div><small class="push nowrap">${num} / ${list.length} 课</small>${ico('right')}</summary><div class="lessons">${list.map(([l,n])=>btn(ico(state.done['l'+n]?'check':'circle')+l[1]+'<span class="push small">学习与例题</span>',`go('lesson',${n})`,'linebtn')).join('')}</div></details>`}).join('')}</div></div>${sideLinks()}</div><p class="small" style="margin-top:18px">基础练习首次答对得星星，进阶挑战另计徽章。进度保存在当前浏览器。所有实验均为纸面推演与屏幕模拟，请勿自行进行化学实验。</p>`}
+function lesson(){let [c,t,core,why,eg,trick]=lessons[idx];return back('home')+head(t,`第 ${c} 章 · ${chapters[c-1][0]}`)+`<div class="panel stack"><div class="note lead"><b>${core}</b></div><p class="ink">${why}</p><h3>跟着推一遍</h3><div class="eq">${eg}</div><div class="hint"><b>容易丢分的地方　</b>${trick}</div></div>`+section('随堂例题')+`<div class="panel stack">${quiz()}</div>`+section('串起来学')+`<div class="wrap">${btn('考点自测',`jump('focus',${idx})`,'primary')}${btn('查反应方程式',"go('library')",'outline')}${btn('看元素性质',"go('elements')",'outline')}${btn('拆解流程题',"go('flow')",'outline')}</div>`}
+function elementView(){let [n,s,name,v,p,c,q,ch]=elements[idx],e=eqs.map((r,i)=>[r,i]).filter(([r])=>r[0]===s||r[2].match(/[A-Z][a-z]?/g).includes(s))
+return head('元素图鉴','前 20 号元素和 8 种课内常见元素。点选卡片查看性质、价态、转化与例题。左上角为原子序数。')+elPicker()+`<div id="detail" class="panel stack"><div class="between"><h2>${s}　${name}</h2><span class="tag">常见化合价　${v}</span></div><p class="ink lead">${p}</p><div class="eq">${c}</div><p class="hint"><b>做题线索　</b>${q}</p>${elementMore()}<div class="wrap">${btn('学习对应知识',`go('lesson',${findLesson(idx)})`,'outline')}${e.length?btn('查看相关反应 '+ico('arrow'),`byElement(${idx})`,'ghost'):''}</div></div></div>`}
+function findLesson(i){return +cards.find(c=>c[0]===elements[i][1])[4]}
+function reveal(s){let a=$(s);if(a.getBoundingClientRect().bottom>innerHeight||a.getBoundingClientRect().top<0)a.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function byElement(i){go('library');filter=elements[i][1];render()}
+function library(){return head('化学式与反应','先认清粒子的组成，再看反应前后发生了什么。')+`<div class="wrap">${['反应方程式','化学式入门','常见物质'].map((x,i)=>btn(x,`go('library',${i})`,'chip '+(mode===i?'on':''))).join('')}</div><br>`+(mode===0?`<div class="stack"><input placeholder="试试 Fe、Na2CO3、沉淀、加热……" aria-label="筛选方程式" oninput="input=this.value;showEqs()"><div class="wrap">${['全部','Na','Cl','Fe','Al','S','N','Si','其他',...(!['全部','Na','Cl','Fe','Al','S','N','Si','其他'].includes(filter)?[filter]:[])].map(f=>btn(f,`filter='${f}';input='';render()`,'chip '+(filter===f?'on':''))).join('')}</div><small>按元素筛选会列出含该元素的反应。→ 表示反应方向，⇌ 表示可逆，↑ 表示气体逸出，↓ 表示沉淀析出。</small><div id="equations">${eqList()}</div></div>`:mode===1?intro():substances())}
+function showEqs(){$('#equations').innerHTML=eqList()}
+function eqList(){let a=eqs.map((r,i)=>[r,i]).filter(([r])=>(filter==='全部'||r[0]===filter||r[2].match(/[A-Z][a-z]?/g).includes(filter))&&norm(r.join('')).includes(norm(input)));return `<p class="small">找到 ${a.length} 条反应</p><div class="space"></div><div class="grid two">${a.map(([[g,n,e,p],i])=>`<div class="panel stack" id="e${i}"><b>${n}</b><div class="eq">${e}</div><p>${p}</p></div>`).join('')}</div>`}
+const common=rows(`
+纯碱、苏打|Na₂CO₃|碳酸钠，属于盐
+小苏打|NaHCO₃|碳酸氢钠，受热易分解
+烧碱、火碱、苛性钠|NaOH|氢氧化钠，强碱
+生石灰|CaO|氧化钙，碱性氧化物
+熟石灰、消石灰|Ca(OH)₂|氢氧化钙，微溶的强碱
+石灰石、大理石的主要成分|CaCO₃|碳酸钙，难溶
+铁红|Fe₂O₃|氧化铁，红棕色
+磁铁矿主要成分|Fe₃O₄|四氧化三铁，黑色
+胆矾、蓝矾|CuSO₄·5H₂O|五水硫酸铜，蓝色晶体
+明矾|KAl(SO₄)₂·12H₂O|十二水合硫酸铝钾
+水玻璃的溶质|Na₂SiO₃|硅酸钠
+石英主要成分|SiO₂|二氧化硅
+干冰|CO₂|固态二氧化碳
+双氧水的溶质|H₂O₂|过氧化氢
+漂白粉的有效成分|Ca(ClO)₂|次氯酸钙
+纯净的氨气|NH₃|氨，极易溶于水
+盐酸的溶质|HCl|氯化氢
+硝酸|HNO₃|强酸，有强氧化性
+硫酸|H₂SO₄|二元强酸
+亚硫酸|H₂SO₃|二元弱酸
+次氯酸|HClO|弱酸，强氧化性
+碳酸|H₂CO₃|弱酸，易分解
+磷酸|H₃PO₄|三元弱酸
+氨水中的弱碱|NH₃·H₂O|一水合氨`)
+function substances(a=common){return `<div class="grid two">${a.map(([n,f,d])=>`<div class="panel"><small>${n}</small><div class="formula">${f}</div><p>${d}</p></div>`).join('')}</div>`}
+function intro(){return `<div class="stack"><div class="panel stack"><h2>看懂一个式子</h2><div class="eq">2Al₂(SO₄)₃</div><p>前面的 2 乘整个式子。右下角的 2 只管 Al，括号后的 3 管整个 SO₄。合计 Al 有 4 个，S 有 6 个，O 有 24 个。</p><div class="hint">SO₄²⁻ 右上角的 2− 表示一个硫酸根带两个单位负电荷。注意和下标 4 区分。</div><h3>从名字写到化学式</h3><p>① 硫酸铝，先写阳离子 Al³⁺，后写阴离子 SO₄²⁻。<br>② 电荷 3 和 2 的最小公倍数为 6。需要 2 个铝离子、3 个硫酸根。<br>③ 电荷和为零，写成 Al₂(SO₄)₃。多原子离子出现多次才加括号，省略下标 1。</p><div class="note">先写粒子，再平电荷。Ca²⁺ 和 O²⁻ 只需 1∶1，写 CaO。过氧根 O₂²⁻ 要作为整体保留，如 Na₂O₂。</div><div>${btn('动手拼化学式 '+ico('arrow'),"go('build')")}</div></div>
+<div class="grid two"><div class="panel stack"><h3>常见阳离子</h3><p>+1　H⁺、Na⁺、K⁺、Ag⁺、NH₄⁺<br>+2　Mg²⁺、Ca²⁺、Ba²⁺、Cu²⁺、Fe²⁺<br>+3　Al³⁺、Fe³⁺</p><p>亚铁是 Fe²⁺，铁离子是 Fe³⁺。</p></div><div class="panel stack"><h3>常见阴离子</h3><p>−1　Cl⁻、OH⁻、NO₃⁻、HCO₃⁻、ClO⁻<br>−2　O²⁻、SO₄²⁻、SO₃²⁻、CO₃²⁻、S²⁻<br>−3　PO₄³⁻</p><p>硫酸根比亚硫酸根多一个氧。</p></div></div>
+<div class="panel stack"><h3>怎样写出一条反应式？</h3><p>① 读题找物质。铁和稀盐酸生成氯化亚铁与氢气。<br>② 按性质定产物。稀盐酸使铁变成 Fe²⁺，所以是 FeCl₂。<br>③ 数原子，只调前面的系数。右边两个 Cl，需要两个 HCl。<br>④ 检查条件、气体和沉淀符号。写离子式时再查电荷。</p><div class="eq">Fe + 2HCl → FeCl₂ + H₂↑</div><div>${btn('试试配平',"go('balance')")}</div></div></div>`}
+function opView(){return head('操作速查','答“作用”时写清操作对象、发生的变化，以及对产品的好处。')+`<div class="stack">${ops.map(([t,p,w,q,a],i)=>`<details class="ops" id="op${i}"><summary>${t}　<span class="tag">${p}</span></summary><div class="stack"><p class="ink">${w}</p><b>例题　${q}</b><div class="note">${a}</div></div></details>`).join('')}</div>`}
+
+function startFlow(i){go('play',i,state.steps[i]<flows[i][5].length?state.steps[i]||0:0)}
+function phLab(){return `<div class="panel stack"><div class="between"><h3>动手调 pH · 除铁保铜</h3><span class="tag" id="phnumber">pH 2.0</span></div><p>假设已把 Fe²⁺ 氧化成 Fe³⁺。本题给定 Fe³⁺ 从 pH 2.5 开始沉淀，3.2 时沉淀完全，Cu²⁺ 从 5.0 开始沉淀。拖动滑块，找出能除尽铁、又不损失铜的范围。</p><div class="between"><b>2.0</b><input style="padding:0;accent-color:#08765c;min-width:0" aria-label="调节溶液 pH" type="range" min="20" max="55" value="20" step="1" oninput="shiftPH(this.value)"><b>5.5</b></div><div id="phview" class="stack">${phView(20)}</div><small>仅按本题给定的沉淀范围作定性模拟。实际沉淀范围与浓度等条件有关。</small></div>`} function phView(x){let a=x<25,b=x<32,c=x>=50;return `<div class="grid two"><div class="labfigure"><b>溶液中</b><div class="wrap"><span style="color:#1f568e;background:#d8ebfc" class="tag">${c?'剩余 ':''}Cu²⁺</span>${b?'<span class="tag" style="background:#ffebbc;color:#995410">'+(a?'':'剩余 ')+'Fe³⁺</span>':''}</div></div><div class="labfigure"><b>沉淀中</b><div class="wrap">${a?'还没有沉淀':'<span class="tag" style="background:#873b22;color:white">Fe(OH)₃</span>'}${c?'<span class="tag" style="background:#2c70b4;color:white">Cu(OH)₂</span>':''}</div></div></div><div class="${b?'hint':c?'wrong':'good'}">${a?'铁和铜都在溶液中，过滤还分不开。':b?'已经出现红褐色沉淀，但仍有铁留在滤液中。':c?'铜也开始沉淀了，过滤会损失一部分铜。':'现在过滤正合适！铁在滤渣里，铜留在滤液中。'}</div>`} function shiftPH(v){$('#phnumber').textContent='pH '+(v/10).toFixed(1);$('#phview').innerHTML=phView(+v)} function flowView(){return head('流程工坊','先圈出目标元素，再沿箭头追踪它在固体里还是溶液里。')+`<div class="note">读题四步　① 圈原料和产品　→　② 标出每步试剂　→　③ 分清滤渣和滤液　→　④ 检查新杂质与损失</div>`+section('进阶 · 双线流程题',btn('草酸知识与专题 '+ico('arrow'),"go('hard')",'ghost'))+deepList()+section('选择实验或原题',btn('操作速查 '+ico('arrow'),"go('ops')",'ghost'))+`<div class="grid two">${flows.map(([t,d,q,l,r,a],i)=>`<div class="panel stack"><div class="between"><h2>${t}</h2><span class="tag">${d} · ${a.length} 步</span></div><p>${q}</p><div class="wrap">${btn(dataPlus().benches?.[i]?'继续实验':passed('w'+i)?'✓ 再做实验':'动手实验',`go('bench',${i})`)}${btn((state.steps[i]===a.length?'重做原题':state.steps[i]?'继续原题':'分步原题')+ico('arrow'),`startFlow(${i})`,'outline')}${state.steps[i]?btn('从头开始',`go('play',${i})`,'ghost'):''}</div></div>`).join('')}</div>`+writingReport()+section('模拟实验')+phLab()+section('例题精讲 · 怎样回答“操作的作用”？')+`<div class="panel stack"><p class="ink">某矿石以 CuO 为主，含不溶于稀硫酸的 SiO₂。经粉碎、稀硫酸浸取、过滤、结晶制取硫酸铜晶体。说明粉碎、过滤的目的，写出浸取的离子方程式。</p><div class="chain"><span>矿石</span>→<span>粉碎、酸浸</span>→<span>过滤</span>→<span>滤液结晶</span></div><details class="ops"><summary>展开分步答案</summary><div class="stack"><p>① 粉碎使矿石与酸的接触面积增大，加快 CuO 溶解。只写“加快反应”没有指出对象和原因。</p><div class="eq">② CuO + 2H⁺ → Cu²⁺ + H₂O</div><p>③ 过滤除去未溶解的 SiO₂，收集含 CuSO₄ 的滤液。若问洗涤滤渣的目的，可答“回收滤渣表面附着的硫酸铜，减少铜损失”，并把洗液并入滤液。</p></div></details></div>`}
+function vessel(after){
+let [, , ,l,r,a]=flows[idx],j=step-(after?0:1)
+if(j>=0)[,,, ,l,r]=a[j]
+let solid=!/已滤除|无沉淀|已分出/.test(r),dry=/水分蒸发|逸出|尚未|熔盐|分出|母液|洗液/.test(l),color=idx===2?'#5cbcf5':idx===3?'#f1c16a':'#81dcd1',sed=idx===2&&r.includes('Fe')||idx===3?'#ba673f':idx===2?'#107abe':'#fff'
+return `<b>${after?'操作后':'当前状态'}</b><svg viewBox="0 0 200 164" class="breathe" aria-label="物质变化示意"><ellipse cx="100" cy="150" rx="77" ry="8" fill="#d3e6df"/><path fill="#ffffffa1" d="M38 24h124v110q0 13-13 13H51q-13 0-13-13Z"/>${dry?'':`<path d="M40 62Q70 55 99 62T160 62v71q0 12-12 12H52q-12 0-12-12Z" fill="${color}" opacity=".72"/>`}${solid?`<path fill="${sed}" stroke="#546969" stroke-width="1.5" d="M41 133l19-17 12 6 19-18 17 12 10-5 17 10 9-3 15 15q0 12-12 12H53q-12 0-12-12Z"/>`:''}<path d="M31 20h138l-7 9v105q0 13-13 13H51q-13 0-13-13V29ZM38 43h22m-22 14h14m-14 14h22m-22 14h14m-14 14h22" fill="none" stroke="#244d4b" stroke-width="3" stroke-linejoin="round"/></svg><small>溶液或液相</small><b>${l}</b><small>固体去向</small><b>${r}</b><small>示意图，颜色和比例仅作区分</small>`}
+function play(){let [t,d,q,,,a]=flows[idx];return back('flow')+head(t,q)+btn('进入器材实验台',`go('bench',${idx})`,'outline back')+`<div class="panel stack"><div class="chain">${a.map(([s],i)=>`<span class="${i===step?'active':i<step?'done':''}">${i+1} ${s}</span>`).join(' → ')}</div><div class="lab"><div class="labfigure" id="beaker">${vessel(false)}</div><div class="stack">${quiz()}</div></div></div>`+(idx===2&&step===1?section('先试一试')+phLab():'')+section('已走过的步骤')+`<div id="history" class="stack">${historyList(step)}</div>`}
+function historyList(n){return flows[idx][5].slice(0,n).map(([t,q,o,a],i)=>`<div class="panel"><b>${i+1}. ${t} · ${o.split('/')[0]}</b><p>${a}</p></div>`).join('')||'<p>答对后，这里会记录每一步的原因。</p>'}
+function quiz(){
+let flow=page==='play',[q,opts]=flow?flows[idx][5][step].slice(1):lessons[idx].slice(6)
+key=flow?'f'+idx+'-'+step:'l'+idx
+answerOrder=shuffle([0,1,2])
+return `<h3>${q}</h3>${answerOrder.map((o,i)=>btn('<b>'+'ABC'[i]+'</b>'+opts.split('/')[o],`answer(${i})`,'option')).join('')}<div id="feedback"></div>`}
+function answer(i){
+let flow=page==='play',ok=answerOrder[i]===0,why=flow?flows[idx][5][step][3]:lessons[idx][8],bs=[...document.querySelectorAll('.option')]
+if(finished)return
+bs[i].classList.add(ok?'ok':'bad');bs[i].disabled=true;mark(key,ok)
+if(ok){finished=true;bs.forEach(b=>b.disabled=true)
+if(flow){$('#beaker').innerHTML=vessel(true);$('#history').innerHTML=historyList(step+1);if(!reviewing){state.steps[idx]=step+1;save()}}}
+let last=flow?step===flows[idx][5].length-1:idx===lessons.length-1
+let next=reviewing?btn('返回错题本',"go('review')"):flow?last?btn('完成 · 选择下一题',"go('flow')"):btn('下一步 '+ico('arrow'),`go('play',${idx},${step+1})`):last?btn('进入流程工坊',"go('flow')"):btn('下一课 '+ico('arrow'),`go('lesson',${idx+1})`)
+$('#feedback').innerHTML=`<div class="stack breathe"><div class="${ok?'good':'wrong'}"><b>${ok?flow&&last?'流程完成！':'答对了！':'再试一次，看看依据。'}</b><br>${why}</div>${ok?'<div>'+next+'</div>':''}</div>`;reveal('#feedback')
+}
+function games(){return head('闯关游戏','基础关首次通过获得一颗星。基础题答错会进入错题本。进阶游戏按完成关卡收集徽章，重复挑战可刷新最佳记录。')+plusHub()+`<div class="grid">${[['离子拼拼乐','调整离子个数，让正负电荷刚好抵消。','build',formulas.length,'a'],['配平挑战','保证每种原子左右一样多。','balance',balances.length,'b'],['现象连连看','把物质、性质、用途两两配对。','match',6,'m']].map(([t,p,g,n,k],i)=>tile(i,t,p+`<br><br><span class="tag">${Array.from({length:n},(_,j)=>state.done[k+j]).filter(Boolean).length} / ${n} 关</span>`,`go('${g}',${first(k,n)})`)).join('')}</div>`+section('综合应用')+`<div class="panel between"><div><h3>化工流程挑战</h3><p>逐步推演，追踪离子和沉淀。</p></div>${btn('去挑战', "go('flow')")}</div>`}
+function first(k,n){for(let i=0;i<n;i++)if(!state.done[k+i])return i;return 0}
+function gameHead(t,n,k){key=k+idx;return back('games')+head(t,`第 ${idx+1} / ${n} 关`)+`<div class="wrap" style="margin-bottom:18px">${Array.from({length:n},(_,j)=>btn((state.done[k+j]?'✓ ':'')+(j+1),`go('${page}',${j})`,'chip '+(j===idx?'on':''))).join('')}</div>`}
+function adjust(j){return `<div class="adjust">${btn('−',`change(${j},-1)`,'')}<b>${val[j]}</b>${btn('+',`change(${j},1)`,'')}</div>`}
+function change(j,d){if(finished)return;val[j]=Math.max(1,Math.min(12,val[j]+d));render()}
+const sub=n=>n===1?'':String(n).replace(/\d/g,x=>'₀₁₂₃₄₅₆₇₈₉'[x])
+const unit=(s,n)=>(n>1&&!/^[A-Z][a-z]?$/.test(s)?'('+s+')':s)+sub(n)
+const ion=(s,v,sign)=>s+(v==1?'':'⁰¹²³⁴'[v])+sign
+function build(){let [t,a,x,b,y]=formulas[idx],z=x*val[0]-y*val[1];return gameHead('离子拼拼乐',formulas.length,'a')+`<div class="panel stack center"><h2>拼出${t}</h2><p>点 ＋ 或 − 调整个数，让总电荷为 0，并取最简整数比。</p><div class="wrap center"><div class="piece"><strong>${ion(a,x,'⁺')}</strong>${adjust(0)}<b>+${x*val[0]}</b></div>＋<div class="piece"><strong>${ion(b,y,'⁻')}</strong>${adjust(1)}<b>−${y*val[1]}</b></div></div><div class="formula">${unit(a,val[0])+unit(b,val[1])}</div><div class="${z?'hint':'good'}">总电荷　${z>0?'+':''}${z}　${z>0?'正电荷多了':z<0?'负电荷多了':'电荷平衡，再检查能否约分'}</div><div>${btn('提交化学式','submitGame()')}</div><div id="feedback"></div></div>`+section('例题提示')+`<p>如 Mg²⁺ 与 Cl⁻，1 × (+2) + 2 × (−1) = 0，所以写 MgCl₂。多个原子组成的离子重复出现，要用括号。</p>`}
+function atoms(s){
+let out={},add=(el,n)=>out[el]=(out[el]||0)+n
+s=normFormula(s).replace(/\(([^)]+)\)(\d+)/g,(_,a,n)=>a.repeat(+n))
+for(let [,el,n] of s.matchAll(/([A-Z][a-z]?)(\d*)/g))add(el,+n||1)
+return out}
+function normFormula(s){return s.replace(/[₀-₉]/g,x=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(x))}
+function balance(){let [t,l,r,sol,h]=balances[idx],left=l.split(' '),allF=[...left,...r.split(' ')],counts={}
+allF.forEach((f,i)=>Object.entries(atoms(f)).forEach(([el,n])=>{counts[el]??=[0,0];counts[el][+(i>=left.length)]+=val[i]*n}))
+return gameHead('配平挑战',balances.length,'b')+`<div class="panel stack"><h2>${t}</h2><p>只改前面的系数，不能改下标。把每种原子配成左右相等，取最小正整数。</p><div class="wrap center">${allF.map((f,i)=>(i===left.length?' → ':i?' ＋ ':'')+`<div class="piece"><strong>${f}</strong>${adjust(i)}</div>`).join('')}</div><div class="eq center">${allF.map((f,i)=>(i===left.length?' → ':i?' + ':'')+(val[i]===1?'':val[i])+f).join('')}</div><div class="wrap center">${Object.entries(counts).map(([e,[l,r]])=>`<span class="${l===r?'good':'wrong'}">${e}　${l} ${l===r?'=':'≠'} ${r}</span>`).join('')}</div><details class="ops"><summary>看配平思路</summary><div>${h}</div></details><div class="center">${btn('检查配平','submitGame()')}</div><div id="feedback"></div></div>`}
+function submitGame(){if(finished)return;let ok,msg,n
+if(page==='build'){let [t,a,x,b,y]=formulas[idx],d=(a,b)=>b?d(b,a%b):a,k=d(+x,+y),m=y/k,p=x/k;ok=val[0]===m&&val[1]===p;n=formulas.length
+msg=ok?`${t}写作 ${unit(a,m)+unit(b,p)}。${m} × (+${x}) + ${p} × (−${y}) = 0。`:val[0]*x===val[1]*y?'电荷平衡了，两个个数还可以同时约小。':`找 ${x} 和 ${y} 的最小公倍数，再分别除以各自的电荷数。`}
+else{let [t,l,r,s,h]=balances[idx];ok=s.split('').every((x,i)=>+x===val[i]);n=balances.length;msg=ok?'所有原子守恒！最简系数比是 '+s.split('').join('∶')+'。':h+' 已相等时还要检查能否约分。'}
+mark(key,ok);finished=ok;$('#feedback').innerHTML=`<div class="stack"><div class="${ok?'good':'wrong'}">${msg}</div>${ok?nextGame(n):''}</div>`;reveal('#feedback')}
+function nextGame(n){return reviewing?btn('返回错题本',"go('review')"):idx+1<n?btn('下一关 '+ico('arrow'),`go('${page}',${idx+1})`):btn('返回游戏大厅',"go('games')")}
+function match(){return gameHead('现象连连看',6,'m')+`<div class="panel stack"><div class="between"><b>依次点击有关联的两张卡片</b><small>${matched.length/2} / 3 对 · 尝试 ${tries} 次</small></div><div class="match">${deck.map((k,i)=>`<button class="${matched.includes(i)?'found':misses.includes(i)?'miss':selected===i?'selected':''}" onclick="pick(${i})" ${matched.includes(i)?'disabled':''}>${pairs[Math.floor(k/2)][k%2]}</button>`).join('')}</div>${matched.length===6?'<div class="good">全部配对成功！</div>'+nextGame(6):misses.length?'<div class="wrong">这两张不匹配。重新点选第一张试试。</div>':selected!==-1?'<p>再点击与它相配的一张卡片。</p>':'<p>绿色卡片表示配对成功。</p>'}</div>`}
+function pick(i){misses=[];if(selected===-1||selected===i)selected=selected===i?-1:i;else{tries++;if(Math.floor(deck[selected]/2)===Math.floor(deck[i]/2)){matched.push(i,selected);if(matched.length===6)mark(key,true)}else{misses=[selected,i];mark(key,false)}selected=-1}render()}
+function review(){let w=Object.keys(state.wrong);return head('错题本','这里记录还没有订正的题，重新答对就能移出。')+plusReview()+(w.length?`<div class="stack">${w.map(k=>{let [i,j]=k.slice(1).split('-').map(Number),p={l:'lesson',a:'build',b:'balance',m:'match',f:'play'}[k[0]],t=p==='play'?flows[i][0]+' · '+flows[i][5][j][0]:p==='lesson'?lessons[i][1]:p==='balance'?balances[i][0]:p==='build'?'拼出'+formulas[i][0]:'现象连连看 · 第 '+(i+1)+' 关'
+return btn('<div class="between"><b>'+t+'</b>'+ico('right')+'</div>',`go('${p}',${i},${j||0},'${k}')`,'tile')}).join('')}</div>`:plusReview()?'':`<div class="panel stack center"><h2>目前没有待订正的题</h2><p>已拿到 ${count()} 颗星，共 ${all} 颗。</p>${btn('选个游戏练练',"go('games')")}</div>`)}
+function searchOpen(){dlg.showModal();let a=$('dialog input');a.value='';a.focus();results('')}
+function results(v){let a=[],q=norm(v)
+function add(data,label,pick,fn){data.forEach((r,i)=>{if(norm(r.join(' ')).includes(q))a.push([label,pick(r),fn(i),norm(pick(r)).startsWith(q)?0:1])})}
+add(drills,'考点',r=>r[0],i=>`jump('focus',${i})`)
+add(shows,'观察',r=>r[1],i=>`go('observe',${i})`)
+add(elements,'元素',r=>r[1]+' '+r[2],i=>`go('elements',${i});reveal('#detail')`)
+add(lessons,'知识点',r=>r[1],i=>`go('lesson',${i})`)
+add(ops,'操作',r=>r[0],i=>`go('ops');$('#op${i}').open=true;reveal('#op${i}')`)
+add(eqs,'反应',r=>r[1]+'　'+r[2],i=>`go('library');$('#e${i}').scrollIntoView({block:'center'})`)
+add(common,'物质',r=>r[1]+' '+r[0],i=>`go('library',2);document.querySelectorAll('main .panel')[${i}].scrollIntoView({block:'center'})`)
+add(formulas,'拼式',r=>r[0],i=>`go('build',${i})`)
+add(deepCases,'双线',r=>r[0],i=>`startDeep(${i})`)
+add(flows,'流程',r=>r[0],i=>`startFlow(${i})`)
+$('#results').innerHTML=q?a.sort((x,y)=>x[3]-y[3]).map(([l,t,f])=>btn('<span class="tag nowrap">'+l+'</span>'+t,'dlg.close();'+f,'linebtn')).join('')||'<br>没有找到，试试元素符号或更短的词。':'<br>试试　'+['Fe','过滤','Na2CO3','配制','沉淀','粗盐'].map(x=>btn(x,`$('dialog input').value='${x}';results('${x}')`,'chip')).join(' ')}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchOpen()}})
+// 重难点与迁移练习
+const drills=rows(`
+胶体怎么认|光束通过时有明亮光路，描述现象后写“胶体粒子使光散射”。过滤通常不能把胶体粒子从分散剂中分开。|同一束光分别通过氢氧化铁胶体和稀盐水，前者出现明显光路。这个效应叫什么？|丁达尔效应/丁达尔现象/丁达尔|写出效应名称|胶体有丁达尔效应。判断纯净物还是混合物要数物质种类。
+电离式看两处|下标决定离子个数，右上角只标单个离子的电荷。强电解质的电离也要查电荷守恒。|0.2 mol Al₂(SO₄)₃ 完全电离，忽略水解，共产生多少 mol 离子？|1|只填数值，单位 mol|1 mol 盐给出 2 mol Al³⁺ 和 3 mol SO₄²⁻，总量是 0.2 × 5。
+离子方程式怎么拆|先标物态再拆。易溶强电解质在水中拆开，难溶物、水、弱电解质、气体保留。最后检查原子、电荷。|石灰石和过量稀盐酸反应，离子式左边除了 H⁺ 还应保留哪种物质？|CaCO3|填化学式|CaCO₃ + 2H⁺ → Ca²⁺ + CO₂↑ + H₂O。石灰石的主要成分难溶，不能把它拆成离子。
+氧化还原看升降|先找变价的原子。电子转移量等于价态变化值乘发生变化的原子数，得失只算一边。|2Fe³⁺ + Cu → 2Fe²⁺ + Cu²⁺。消耗 0.3 mol Fe³⁺，转移多少 mol 电子？|0.3|只填数值，单位 mol|每个 Fe³⁺ 只得到 1 个电子。也可用 0.15 mol Cu × 2 验算。
+过氧化钠为什么供氧|淡黄色 Na₂O₂ 遇水生成碱和氧气，遇 CO₂ 生成碳酸钠和氧气。两种反应中 Na₂O₂ 与 O₂ 的量之比都是 2∶1。|0.4 mol Na₂O₂ 与足量 CO₂ 反应，标准状况下产生多少升 O₂？|4.48|只填数值，单位 L|2Na₂O₂ + 2CO₂ → 2Na₂CO₃ + O₂。先算 0.2 mol 氧气，再乘 22.4 L/mol。
+碳酸钠和小苏打|向纯碱溶液逐滴加酸并充分搅拌，CO₃²⁻ 先变 HCO₃⁻，再放出 CO₂。反过来滴入足量酸则一开始就放气。|向 1 mol Na₂CO₃ 溶液中缓慢加入 1.4 mol HCl，充分搅拌，忽略气体溶解。产生多少 mol CO₂？|0.4|只填数值，单位 mol|第一段消耗 1 mol H⁺。剩余 0.4 mol H⁺ 与等物质的量的 HCO₃⁻ 反应。
+氯水的多重性质|先红后褪，红对应 H⁺，褪色对应 HClO。见光久置，HClO 减少，漂白能力减弱。|新制氯水能使有色布条褪色，起主要漂白作用的物质是什么？|HClO/HOCl|填化学式|Cl₂ + H₂O ⇌ HCl + HClO。次氯酸有强氧化性。Cl⁻ 没有这种漂白作用。
+用 mol 连接质量和个数|n = m/M，N = nNₐ。遇到“原子总数”先算分子数，再乘一个分子里的原子数。|9 g 水含多少 mol 原子？M(H₂O) 取 18 g/mol。|1.5|只填数值，单位 mol|9 ÷ 18 = 0.5 mol 水分子。每个水分子含 3 个原子。
+浓度和误差|先写 c = n/V，V 用溶液体积。未洗涤烧杯使 n 偏小，俯视定容使 V 偏小，仰视使 V 偏大。|把 25 mL 2.0 mol/L 的 NaCl 溶液稀释到 250 mL，浓度是多少？|0.2|只填数值，单位 mol/L|溶质守恒，2.0 × 25 ÷ 250 = 0.20。此处两个体积单位相同，可以直接约去。
+铁三角与离子检验|Fe³⁺ 遇 SCN⁻ 显红色。若要证明只有 Fe²⁺ 而无 Fe³⁺，先检验 Fe³⁺，再氧化观察显色。|FeCl₂ 溶液混入少量 FeCl₃。加过量哪种金属再过滤，可以去掉杂质？|Fe|填元素符号|Fe + 2Fe³⁺ → 3Fe²⁺。加入铜也能还原铁离子，但会带入 Cu²⁺。
+铝的两性与图像|向铝盐溶液逐滴加 NaOH，沉淀先增加后减少。1 mol Al³⁺ 沉淀完全消耗 3 mol OH⁻，再加 1 mol OH⁻ 可溶解沉淀。|向含 0.2 mol AlCl₃ 的溶液中加 0.7 mol NaOH，最终剩多少 mol 沉淀？|0.1|只填数值，单位 mol|前 0.6 mol OH⁻ 得 0.2 mol 沉淀。余下 0.1 mol OH⁻ 恰好溶掉其中 0.1 mol。
+原子、离子与核素|A = Z + N。离子得失电子时原子核不变。阳离子电子数少于质子数，阴离子反过来。|质量数 34，核电荷数 16 的硫原子形成 S²⁻ 后有多少个电子？|18|填整数|S 原子有 16 个电子，得到 2 个后为 18。质量数在这一问里是干扰信息。
+同电子结构比半径|先数电子层。电子层结构相同时，核电荷越多，吸引越强，半径越小。|Na⁺、Mg²⁺、Al³⁺ 半径最小的是哪一种？|Al3+|填离子符号，如 Mg2+|三者都有 10 个电子。铝的核电荷数为 13，最大，因而 Al³⁺ 最小。
+化学键和变化|离子化合物里也可能有共价键。溶于水时先看哪些微粒分离，再看原子间是否断键。|NaOH 固体溶于水，Na⁺ 和 OH⁻ 分开，主要破坏哪一类化学键？|离子键|填键的名称|Na⁺ 与 OH⁻ 之间是离子键。OH⁻ 内部的 O—H 共价键仍然保留。
+二氧化硫的不同作用|使品红褪色体现漂白性。使溴水、酸性高锰酸钾溶液褪色时，硫从 +4 升至 +6，体现还原性。|SO₂ 使溴水褪色，SO₂ 在反应中作什么剂？|还原剂/还原|填试剂角色|SO₂ + Br₂ + 2H₂O → H₂SO₄ + 2HBr。S 升价，Br 降价。
+硫酸根检验的顺序|常见无机盐溶液先用稀盐酸酸化，确认无沉淀，再滴加 BaCl₂。避免引入待检离子。|若直接加 BaCl₂，碳酸盐会干扰。写出产生干扰的白色沉淀。|BaCO3|填化学式|BaCO₃ 和 BaSO₄ 都呈白色。前者遇稀盐酸溶解并放出 CO₂。
+氮氧化物与守恒|看颜色区分 NO 和 NO₂。遇水时 NO₂ 中的氮部分升价、部分降价。若持续供氧，NO 还能再被氧化。|6 mol NO₂ 与足量水反应，不补氧，剩下多少 mol NO？|2|只填数值，单位 mol|3NO₂ + H₂O → 2HNO₃ + NO。每 3 mol NO₂ 对应 1 mol NO。
+铵根和氨|铵盐遇强碱共热产生 NH₃，能使湿润的红色石蕊试纸变蓝。答题别漏掉“湿润”和颜色变化。|用足量强碱与 0.25 mol (NH₄)₂SO₄ 共热，理论生成多少 mol NH₃？|0.5|只填数值，单位 mol|每个化学式单位含两个铵根，每个铵根对应一个氨分子。
+硅和二氧化硅|芯片原料看 Si，光纤看 SiO₂。SiO₂ 与强碱反应而不与水直接生成硅酸。|NaOH 溶液使玻璃塞黏住，是因产生了哪种有黏性的盐？|Na2SiO3|填化学式|SiO₂ + 2NaOH → Na₂SiO₃ + H₂O。写硅酸钠时检查两个 Na。
+流程题的物料去向|圈出目标元素，在每支过滤箭头边写“目标在渣还是液”。过量试剂要有去处，先过滤后调酸。|粗盐除杂时 BaCl₂ 已过量，后加 Na₂CO₃ 可同时除掉 Ca²⁺ 和哪种新杂质离子？|Ba2+|填离子符号|Ba²⁺ + CO₃²⁻ → BaCO₃↓。若在过滤前加酸，沉淀会溶解。`)
+const extraElements=rows(`
+2|He|氦|0|无色，密度小，化学性质稳定。最外层 2 个电子已排满第一层。|He　单原子气体|稀有气体通常以单原子存在，化学式直接写 He。|4
+3|Li|锂|+1|轻而软的金属，易失 1 个电子。与钠同主族，金属性弱于钠。|Li → Li₂O → LiOH|氧气中燃烧主要生成 Li₂O，比较钠燃烧生成 Na₂O₂。|4
+4|Be|铍|+2|第二周期第 2 族，单质是轻金属。BeO 和 Be(OH)₂ 有两性。|Be → BeO|由同主族位置推测常见价态为 +2，金属性弱于 Mg。|4
+5|B|硼|+3|位于金属与非金属分界附近。单质硬，硼化合物可用于耐热玻璃。|B → B₂O₃|最外层 3 个电子。B₂O₃ 中两个硼共显 +6 价。|4
+10|Ne|氖|0|无色稀有气体，最外层 8 个电子，通常很难与其他物质反应。|Ne　单原子气体|Ne、Na⁺、F⁻ 都有 10 个电子，质子数不同。|4
+18|Ar|氩|0|化学性质稳定，常用作保护气。常温下为无色气体。|Ar　单原子气体|Cl⁻、K⁺、Ca²⁺ 与 Ar 具有相同的电子层结构。|4
+30|Zn|锌|+2|银白色金属，活动性比铁强，比镁弱，能从铜盐溶液置换出铜。|Zn → Zn²⁺ → Zn(OH)₂|置换时金属质量的变化，要同时考虑溶解的锌和析出的铜。|3
+25|Mn|锰|+2、+4、+7|MnO₂ 为黑色固体，MnO₄⁻ 呈紫色。酸性高锰酸钾常作氧化剂。|MnO₄⁻ → Mn²⁺（酸性）|从 +7 到 +2，每个锰得到 5 个电子。溶液紫色褪去可提示还原性物质存在。|1`)
+elements.push(...extraElements)
+const cards=rows(`
+Na|金属钠与钠离子|2Na + 2H₂O → 2NaOH + H₂↑|反应时钠失电子。食盐水中的 Na⁺ 已经是 +1 价，不能照搬钠单质的性质。|4
+Cl|从氯水追氯的价态|Cl₂ + H₂O ⇌ HCl + HClO|0 价的 Cl 同时变为 −1 和 +1。新制氯水使紫色石蕊先红后褪色。|6
+Fe|用颜色辨别价态|4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃|白色沉淀很快转为灰绿色，最终呈红褐色。铁从 +2 价升至 +3 价。|9
+Al|加碱量改变产物|Al³⁺ + 3OH⁻ → Al(OH)₃↓|白色胶状沉淀继续遇过量强碱又会溶解。改加氨水，沉淀通常保留。|10
+S|中间价态的两面性|SO₂ + 2H₂S → 3S↓ + 2H₂O|出现淡黄色硫。SO₂ 中硫从 +4 到 0，作氧化剂。与溴水反应时则作还原剂。|14
+N|从气体颜色推断产物|2NO + O₂ → 2NO₂|无色变红棕色，N 从 +2 变为 +4。NO 在反应中作还原剂。|16
+Si|酸性氧化物的例外|SiO₂ + 2OH⁻ → SiO₃²⁻ + H₂O|能与碱反应不代表能与水直接化合。SiO₂ 与普通稀盐酸也不反应。|18
+C|石灰水先浑后清|CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂|过量 CO₂ 使固体变成可溶的碳酸氢盐。碳始终为 +4 价。|5
+O|同一种物质里的升降|2H₂O₂ → 2H₂O + O₂↑（催化剂）|过氧化氢中 O 为 −1 价，一部分降至 −2，一部分升至 0。|3
+H|看氢能否被置换|Zn + 2H⁺ → Zn²⁺ + H₂↑|锌在稀盐酸中放出气泡，H 从 +1 到 0。铜在相同条件下通常无明显现象。|3
+Mg|用沉淀富集金属|Mg²⁺ + 2OH⁻ → Mg(OH)₂↓|白色沉淀不溶于过量 NaOH，可借此与氢氧化铝区分。|10
+Ca|石灰水检验气体|Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O|白色浑浊也可能由 SO₂ 引起，题中若两者并存需先排除干扰。|5
+Cu|氧化铜和铜离子的颜色|CuO + 2H⁺ → Cu²⁺ + H₂O|黑色 CuO 溶于稀硫酸得到蓝色溶液。铜仍为 +2 价，没有电子转移。|9
+K|同主族比较|2K + 2H₂O → 2KOH + H₂↑|同主族向下，最外层电子离核更远。K 比 Na 容易失电子。|12
+Ba|白色沉淀的两种可能|Ba²⁺ + SO₄²⁻ → BaSO₄↓|排除 CO₃²⁻ 干扰后再检验 SO₄²⁻。沉淀颜色相同不代表成分相同。|15
+Ag|银盐颜色辨卤素|Ag⁺ + I⁻ → AgI↓|同是沉淀反应，AgCl 白、AgBr 淡黄、AgI 黄。|6
+Br|置换反应比氧化性|Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂|溴离子失电子。生成的溴在水中呈橙色至橙红色，取决于浓度。|12
+I|淀粉作显色指示|Br₂ + 2I⁻ → 2Br⁻ + I₂|出现碘后，淀粉溶液显蓝色。I⁻ 被氧化，Br₂ 被还原。|12
+P|从价态写氧化物|P₂O₅ + 3H₂O → 2H₃PO₄|按常用实验式书写。最高价氧化物对应水化物的酸性 H₃PO₄ 弱于 H₂SO₄。|12
+F|最外层缺一个电子|HF ⇌ H⁺ + F⁻（水溶液中）|热稳定性看 H—F 键，酸性看水中电离程度。不能由非金属性直接推出氢化物的酸性。|12
+He|双电子稳定结构|核外电子排布 2|氦和 H⁻ 都有 2 个电子。氦的质子数为 2，H⁻ 为 1。|11
+Li|同族产物差别|4Li + O₂ → 2Li₂O（点燃）|Li₂O 中氧为 −2 价。钠燃烧的主要产物中，氧为 −1 价。|12
+Be|写出氧化物的组成|BeO + 2H⁺ → Be²⁺ + H₂O|题给氧化物能与强酸、强碱分别反应生成盐和水时，考虑两性氧化物。|12
+B|氧化物中判断价态|4B + 3O₂ → 2B₂O₃（加热）|硼在第二周期第 13 族，与铝同族，非金属性比铝强。|12
+Ne|比较核外电子数|核外电子排布 2、8|和第二周期元素形成的某些离子等电子。Na⁺ 从原子变来时失去 1 个电子。|11
+Ar|选择保护气|核外电子排布 2、8、8|特别活泼的金属可与氮气反应，题中选择保护气要看具体条件。|11
+Zn|金属置换与质量差|Zn + Cu²⁺ → Zn²⁺ + Cu|锌片表面有红色固体。按 Zn 65、Cu 64 计算，每置换 1 mol 铜，附铜锌片净减轻 1 g。|3
+Mn|催化和氧化要分清|2H₂O₂ → 2H₂O + O₂↑（MnO₂ 催化）|这里 MnO₂ 是催化剂，反应前后质量和化学性质不变。酸性高锰酸钾褪色时 Mn 的价态发生改变。|3`)
+function dataPlus(){state.plus??={pass:{},miss:{},best:{}};return state.plus}
+function win(k){let p=dataPlus();p.pass[k]=true;delete p.miss[k];save()}
+function lost(k){dataPlus().miss[k]=(dataPlus().miss[k]||0)+1;save()}
+const passed=k=>dataPlus().pass[k]
+function jump(p,i=0){go(p,i);if(p==='focus')reveal('#drill');if(p==='elements')reveal('#detail')}
+function focusPage(){
+let [t,point,q,ans,format,why]=drills[idx],list=drills.map((d,i)=>[d,i]).filter(([,i])=>lessons[i][0]===lessons[idx][0])
+return head('考点自测','读完要点后，试着独立写出答案。错题会留在错题本，答对后移出。')+`<div class="wrap">${chapters.map(([n],i)=>btn('第 '+(i+1)+' 章 · '+[ '反应','钠氯','金属','结构','非金属'][i],`go('focus',${[0,4,9,11,14][i]})`,'chip '+(lessons[idx][0]==i+1?'on':''))).join('')}</div><br><div class="stack"><div class="panel">${list.map(([[t],i])=>btn(ico(passed('d'+i)?'check':'circle')+t+'<small class="push">'+(dataPlus().miss['d'+i]?'待订正':i===idx?'正在练习':'')+'</small>',`jump('focus',${i})`,'linebtn '+(idx===i?'current':''))).join('')}</div>
+<div class="panel stack" id="drill"><span class="small">考点 ${idx+1} / 20　·　${lessons[idx][1]}</span><h2>${t}</h2><div class="note" id="point">${point}</div><h3>${q}</h3><form onsubmit="event.preventDefault();gradeDrill()"><div class="between"><input id="response" autocomplete="off" aria-label="填写答案" placeholder="${format}" required><button class="primary nowrap">交卷</button></div></form><small>数字和离子符号可直接用键盘输入，如 SO42-。元素符号注意大小写。</small><div id="graded" aria-live="polite"></div><details class="ops"><summary>看答案与推导</summary><div><b>${ans.split('/')[0]}</b>　${why}</div></details><div class="wrap">${btn('回到对应课程',`go('lesson',${idx})`,'outline')}${btn('下一考点 '+ico('arrow'),`jump('focus',${(idx+1)%20})`,'ghost')}</div></div></div>`}
+function gradeDrill(){let x=$('#response').value.normalize('NFKC').replace(/[−⁻]/g,'-').replace(/\s/g,''),a=drills[idx][3].split('/'),ok=a.includes(x)||(/^\d*\.?\d+$/.test(x)&&+x===Number(a[0]))
+if(!x)return
+if(ok)win('d'+idx);else lost('d'+idx)
+$('#graded').innerHTML=ok?`<div class="good">答对了！${drills[idx][5]}</div>`:`<div class="wrong">再试一次。${drills[idx][4]}，检查单位、下标和电荷。可展开下方推导。</div>`}
+function elementMore(){let [n,s]=elements[idx],r=cards.find(a=>a[0]===s),z=+n,period=z<=2?1:z<=10?2:z<=18?3:z<=36?4:z<=54?5:6,group=z===1?1:z===2?18:z<=18?(z<=10?z-2:z-10)+(z===3||z===4||z===11||z===12?0:10):z<=36?z-18:z<=54?z-36:z-54
+let ids=shows.map((r,i)=>[r,i]).filter(([r])=>r[0].split(' ').includes(s))
+return `<div class="rules stack"><div class="wrap"><span class="tag">第 ${period} 周期 · 第 ${group} 族</span>${z<=20?'<small>电子分层　'+[Math.min(z,2),Math.min(Math.max(z-2,0),8),Math.min(Math.max(z-10,0),8),Math.max(z-18,0)].filter(Boolean).join(' / ')+'</small>':''}</div><h3>${r[1]}</h3><div class="eq">${r[2]}</div><p class="ink">${r[3]}</p><div class="wrap">${ids.map(([[,title],i])=>btn('观察 · '+title,`go('observe',${i})`,'primary')).join('')}${btn('做一道相关题',`jump('focus',${r[4]})`,'outline')}</div></div>`}
+
+
+const shows=[
+['C Ca','石灰水遇 CO₂','通入 CO₂',rows(`
+未通入|澄清石灰水|Ca²⁺、OH⁻|从澄清的碱性溶液开始。|water|none
+少量|白色浑浊|Ca²⁺ + 2OH⁻ + CO₂ → CaCO₃↓ + H₂O|CO₂ 被足量碱吸收，生成难溶的碳酸钙。|water|white
+过量|逐渐澄清|CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂|生成可溶的碳酸氢钙。若忘了写“继续通入过量”，就解释不了澄清。|water|none`)],
+['Al Na','铝盐遇强碱','加入 NaOH',rows(`
+起点|无色溶液|Al³⁺、Cl⁻|起始有 1 mol Al³⁺。以下用物质的量比模拟，忽略副反应。|water|none
+1 mol|少量白色沉淀|Al³⁺ + 3OH⁻ → Al(OH)₃↓|得到约 1/3 mol 沉淀。铝离子仍然过量。|water|white
+3 mol|沉淀最多|Al³⁺ + 3OH⁻ → Al(OH)₃↓|此时得到 1 mol 氢氧化铝。|water|white2
+4 mol|沉淀消失|Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻|氢氧化铝有两性，可溶于过量强碱。|water|none`)],
+['Fe O','亚铁盐的变色','改变接触条件',rows(`
+起点|浅绿色溶液|Fe²⁺|新鲜亚铁盐溶液，假设还未被空气氧化。|green|none
+加碱|刚生成白色沉淀|Fe²⁺ + 2OH⁻ → Fe(OH)₂↓|未被氧化的氢氧化亚铁为白色。|water|white
+接触空气|变为灰绿色|Fe(OH)₂ 正在被氧化|实验中白色阶段很短，常先看到灰绿色。|water|gray
+充分氧化|红褐色沉淀|4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃|氧气是氧化剂。每 4 mol Fe(OH)₂ 消耗 1 mol O₂。|water|rust`)],
+['Na C H','纯碱中逐滴加酸','向 1 mol Na₂CO₃ 溶液中缓慢加盐酸并搅拌',rows(`
+0 mol|无色澄清|CO₃²⁻|横向比较不同加酸量。忽略局部酸过量。|water|none
+1 mol|尚无明显气泡|CO₃²⁻ + H⁺ → HCO₃⁻|第一个 H⁺ 只把碳酸根变成碳酸氢根。|water|none
+1.5 mol|产生气泡|HCO₃⁻ + H⁺ → CO₂↑ + H₂O|累计生成 0.5 mol CO₂。|water|none|gas
+2 mol|放气达到终点|CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O|累计产生 1 mol CO₂。再加酸，总量不增加。|water|none`)],
+['Cu Fe','铁与铜盐','改变反应进度',rows(`
+起点|蓝色硫酸铜溶液|Cu²⁺|放入足量铁片。留意溶液和金属表面两处变化。|blue|iron
+反应中|蓝色变浅，表面析出铜|Fe + Cu²⁺ → Fe²⁺ + Cu|铁失去电子，铜离子得到电子。|aqua|coat
+充分反应|溶液浅绿，金属表面紫红色|Fe + CuSO₄ → FeSO₄ + Cu|反应后大量存在的金属阳离子是 Fe²⁺。|green|copper`)],
+['S Ba Ca','白色沉淀辨别','对比两份沉淀遇稀盐酸',rows(`
+原样|均为白色|BaSO₄ 或 CaCO₃|单凭颜色无法确定成分。分别选择下方不同情境比较。|water|white
+CaCO₃ 遇酸|溶解并冒泡|CaCO₃ + 2H⁺ → Ca²⁺ + CO₂↑ + H₂O|碳酸盐遇酸释放二氧化碳。|water|none|gas
+BaSO₄ 遇酸|白色沉淀仍在|BaSO₄ 与稀盐酸不反应|硫酸钡难溶于稀盐酸。|water|white`)],
+['Cl Br I Ag','卤化银比色','选择待检离子，观察加 Ag⁺ 后的结果',rows(`
+Cl⁻|白色沉淀|Ag⁺ + Cl⁻ → AgCl↓|用稀硝酸酸化可减少碳酸根等的干扰。|water|white
+Br⁻|淡黄色沉淀|Ag⁺ + Br⁻ → AgBr↓|沉淀比氯化银偏黄。|water|cream
+I⁻|黄色沉淀|Ag⁺ + I⁻ → AgI↓|黄色更深。颜色为示意，考试还要结合题目条件。|water|yellow`)],
+['S','品红褪色与复色','切换条件',rows(`
+品红|红色溶液|品红溶液|先记住有色物质原来的颜色。|red|none
+遇 SO₂|褪色|SO₂ 与品红形成不稳定的无色物质|这是漂白作用，区别于使溴水褪色的还原性。|water|none
+模拟加热|恢复红色|不稳定的无色物质受热分解|能复色是这道题里的重要证据。|red|none`)],
+['N O','氮氧化物的颜色','切换气体环境',rows(`
+NO|无色气体|NO|在隔绝氧气的环境中观察。|clear|none
+遇 O₂|变红棕色|2NO + O₂ → 2NO₂|无色气体遇空气变红棕色，是推断 NO 的重要线索。|brown|none
+NO₂ 遇足量水|红棕色消失，仍有气体|3NO₂ + H₂O → 2HNO₃ + NO|在没有额外氧气时，生成的 NO 无色且难溶于水。|water|none|gas`)],
+['Cu Na','铜盐中的沉淀','切换操作',rows(`
+原液|溶液呈蓝色|CuSO₄ 溶液|先看铜离子留在哪一相。|blue|none
+加足量碱|蓝色沉淀|Cu²⁺ + 2OH⁻ → Cu(OH)₂↓|铜元素转移到沉淀，过滤应保留滤渣。|water|cyan
+模拟加热|沉淀变黑|Cu(OH)₂ → CuO + H₂O|铜的价态保持 +2，发生分解反应。|water|black
+加稀硫酸|黑色消失，溶液变蓝|CuO + 2H⁺ → Cu²⁺ + H₂O|铜元素重新进入溶液。|blue|none`)],
+['Fe','铁离子显色','选择样品与检验条件',rows(`
+Fe²⁺ 加 KSCN|无明显红色|Fe²⁺ 溶液|如样品只含 Fe²⁺，加入 KSCN 溶液无明显红色。|green|none
+再氧化|溶液变红|2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O|酸性条件下氧化产生 Fe³⁺，与原有 SCN⁻ 形成红色配合物。|ruby|none
+Fe³⁺ 加 KSCN|立即显红色|Fe³⁺ + SCN⁻ ⇌ [FeSCN]²⁺（简化表示）|注意是溶液显红色，不能写生成红色沉淀。|ruby|none`)],
+['Mg Al','镁盐与铝盐','比较过量 NaOH 的作用',rows(`
+混合溶液|无色|Mg²⁺、Al³⁺|两种离子都能被 OH⁻ 沉淀。|water|none
+恰好沉淀|两种白色沉淀|Mg²⁺ + 2OH⁻ → Mg(OH)₂↓|Mg(OH)₂ 与 Al(OH)₃ 都呈白色。|water|white2
+过量强碱|沉淀减少，未消失|Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻|过滤，滤渣为 Mg(OH)₂，滤液含铝。|water|white`)]
+]
+const colors={water:'#a9e0ef',green:'#a1d9ad',blue:'#409bf5',aqua:'#86d7da',red:'#e64283',ruby:'#b72036',clear:'#ffffff20',brown:'#b95826',rust:'#a44828',gray:'#789381',cream:'#fff2b4',yellow:'#ffd139',cyan:'#389de3',white:'#fdfdfc',white2:'#fdfdfc',black:'#283647',dry:'transparent',sand:'#b79a66',violet:'#9282de'}
+function glass(liq='water',solid='none',effect='',title='反应示意'){
+let metal=['iron','coat','copper'].includes(solid),sed=colors[solid],gas=effect==='gas',funnel=effect==='filter',dry=liq==='dry',h=solid==='white2'?114:142
+return `<svg class="glass" viewBox="0 0 300 214" role="img" aria-label="${title}"><ellipse cx="150" cy="193" rx="106" ry="12" fill="#a7d3c5"/><g stroke="#28565c" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#ffffffa6" d="M65 39h170l-11 14v119q0 17-17 17H93q-17 0-17-17V53Z"/>
+${!dry?`<path stroke="none" fill="${colors[liq]}" opacity=".88" d="M78 88q32-7 70 0t74 0v84q0 15-15 15H93q-15 0-15-15Z"><animate attributeName="opacity" from=".35" to=".88" dur=".45s"/></path>`:''}
+${metal?`<g transform="rotate(13 152 99)"><rect x="138" y="28" width="28" height="145" rx="4" fill="#91a2a6"/>${solid!=='iron'?`<rect x="138" y="${solid==='coat'?130:90}" width="28" height="${solid==='coat'?43:83}" fill="#bd6036"/>`:''}</g>`:sed?`<g fill="${sed}" stroke="#637f8644" stroke-width="1"><path d="M78 ${h+16}l26-14 20 8 23-15 21 10 22-8 32 17V172q0 15-15 15H93q-15 0-15-15Z"/><g>${Array.from({length:18},(_,i)=>`<circle cx="${87+i*29%127}" cy="${h+14-i*7%24}" r="${i%3+2}"/>`).join('')}<animateTransform attributeName="transform" type="translate" from="0 -35" to="0 0" dur=".85s"/></g></g>`:''}
+<path d="M77 63h25m-25 17h15m-15 17h25m-25 17h15m-15 17h25"/><path d="M208 67v68" stroke="white" stroke-width="7" opacity=".75"/>
+${gas?Array.from({length:8},(_,i)=>`<circle cx="${100+i*47%96}" cy="155" r="${3+i%4}" fill="#ffffff99" stroke="white" stroke-width="1.2"><animate attributeName="cy" values="155;80" dur="1.4s" begin="-${i*.18}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="1.4s" begin="-${i*.18}s" repeatCount="indefinite"/></circle>`).join(''):''}
+${funnel?'<path d="M94 6h112l-51 46v24h-10V52Z" fill="#effaf9"/><path d="M112 15h77l-39 32Z" fill="#c8b699"/><circle cx="150" cy="80" r="3" fill="#7dcfe6"><animate attributeName="cy" values="78;97" dur=".6s" repeatCount="indefinite"/></circle>':effect==='rod'?'<path stroke="#538c91" stroke-width="8" d="M119 163 186 13"><animateTransform attributeName="transform" type="rotate" values="-14 150 110;12 150 110;-14 150 110" dur="1.4s" repeatCount="2"/></path>':effect==='heat'?'<path d="M87 199h126" stroke="#d56337" stroke-width="7"/><path d="M118 55q-10-10 0-20t0-20m32 40q-10-10 0-20t0-20m32 40q-10-10 0-20t0-20" stroke="#83afb0" fill="none"/>':effect==='drop'?'<g transform="rotate(30 152 40)"><rect x="146" y="9" width="12" height="44" rx="5" fill="#fff"/><rect x="142" y="3" width="20" height="20" rx="8" fill="#18a47d"/></g><circle cx="145" cy="55" r="4" fill="#4eb9db" stroke="none"><animate attributeName="cy" values="55;90" dur=".55s" repeatCount="3"/></circle>':''}</g></svg>`}
+function observe(){let [,title,action,a]=shows[idx],[label,phen,eq,w,l,s,e]=a[step]
+return head('反应观察室','切换条件，对照现象、粒子和方程式。以下均为屏幕模拟，颜色与比例为示意。')+`<div class="wrap">${shows.map((r,i)=>btn(r[1],`go('observe',${i})`,'chip '+(i===idx?'on':''))).join('')}</div><br><div class="panel stack"><div class="between"><h2>${title}</h2><small>${step+1} / ${a.length}</small></div><div class="labdeck"><div class="labpic">${glass(l,s,e,phen)}<h3>${phen}</h3></div><div class="stack"><b>${action}</b><div class="wrap">${a.map(([t],j)=>btn(t,`step=${j};render()`,'chip '+(step===j?'on':''))).join('')}</div><div class="eq">${eq}</div><p class="ink">${w}</p><div class="wrap">${btn(step===a.length-1?'回到起点':'下一个情境 →',`step=${(step+1)%a.length};render()`)}${btn('挑战相关题',`jump('focus',${[5,10,9,5,3,15,6,14,16,9,9,10][idx]})`,'outline')}</div></div></div></div>`}
+
+
+const gear={
+water:['加水','wash'],rod:['玻璃棒','rod'],paper:['放滤纸','paper'],filter:['漏斗过滤','filter'],liquid:['取滤液','cup'],residue:['取滤渣','paper'],wash:['洗涤沉淀','wash'],pan:['蒸发皿','pan'],heat:['加热','heat'],cool:['冷却结晶','ice'],dry:['低温干燥','sun'],grind:['研钵粉碎','mortar'],fire:['坩埚灼烧','heat'],cell:['熔融电解','cell'],salt:['制无水盐','pan'],base:['NaOH','drop'],ba:['BaCl₂','drop'],co:['Na₂CO₃','drop'],acid:['稀盐酸','drop'],lime:['石灰乳','drop'],per:['H₂O₂','drop'],oxide:['CuO','mortar'],test:['检验洗液','drop']
+}
+const drawings={wash:'M13 32v-8l4-4v-9h8v9l4 4v8zM21 11V6h10l5 6M14 26h14',rod:'M8 31 30 5q4-2 4 3L12 34q-6 2-4-3Z',paper:'M4 9q16-7 32 0L20 34ZM4 9q16 8 32 0M20 13v21',filter:'M5 6h30L23 20v13h-6V20ZM11 12h18',cup:'M7 6h26l-3 5v22H10V11ZM10 19h20M10 14h5M10 24h5',pan:'M3 15h34Q32 29 20 29T3 15ZM8 19h24',heat:'M20 3q2 7-5 13l-3-5Q-4 32 20 35 41 31 28 13v6Z',ice:'M20 4v32M6 12l28 16M6 28l28-16M15 7l5 5 5-5M15 33l5-5 5 5',sun:'M30 20a10 10 0 1 1-20 0 10 10 0 1 1 20 0M20 3v3m0 28v3M3 20h3m28 0h3',mortar:'M4 17h32Q32 32 20 32T4 17ZM18 17 29 4q5-2 5 4l-8 9M12 34h16',cell:'M5 12v22h30V12M12 6v20M28 6v20M5 18h30M19 5l-3 7h6l-2 6',drop:'M7 33l3-8L26 9l5 5-16 16ZM23 10l7-7q8 0 7 7l-7 7ZM14 21l5 4'}
+function gearIcon(k){return `<svg viewBox="0 0 40 40" width="34" height="34" fill="#d3f3e8" stroke="#195e56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${drawings[gear[k][1]]}"/></svg>`}
+const kits=['water rod paper filter liquid residue base ba co acid pan heat','lime paper filter liquid residue wash acid salt cell','per oxide paper filter liquid residue pan heat cool wash dry','grind acid paper filter liquid residue base wash test fire']
+const models=[
+['将粗盐中的泥沙与可溶性杂质除去，得到 NaCl 晶体。','粗盐、泥沙','dry','sand'],
+['从含 Mg²⁺ 的浓缩海水中提取镁，留意镁元素在每一步去了哪里。','Na⁺、Mg²⁺、Cl⁻ 等','water','none'],
+['从含 Fe²⁺ 的酸性硫酸铜溶液中制取 CuSO₄·5H₂O。题给 Fe³⁺ 在 pH 3.2 沉淀完全，Cu²⁺ 从 5.0 起沉淀。','Cu²⁺、Fe²⁺、H⁺、SO₄²⁻','blue','none'],
+['除去铁矿中的 SiO₂，得到纯净的 Fe₂O₃。','Fe₂O₃ 与 SiO₂ 的混合物','dry','rust']]
+const recipes=[
+[['water','盐溶于水，泥沙不溶。先用玻璃棒搅拌。','粗盐、水、泥沙','water','sand'],['rod','充分搅拌，加快溶解。','食盐溶液与泥沙','water','sand'],['filter','泥沙留在滤纸上，可溶性盐进入滤液。','泥沙','water','sand'],['liquid','滤液保留了 NaCl，也带有可溶杂质。','Na⁺、Cl⁻、Mg²⁺、Ca²⁺、SO₄²⁻','water','none'],['treat'],['filter','沉淀留在滤纸上。溶解的 OH⁻ 和 CO₃²⁻ 会穿过滤纸。','Mg(OH)₂、BaSO₄、CaCO₃、BaCO₃','water','white2'],['liquid','现在可以处理滤液中的过量试剂了。','Na⁺、Cl⁻、OH⁻、CO₃²⁻','water','none'],['acid','酸中和 OH⁻，并使 CO₃²⁻ 转化为 CO₂ 和水。','Na⁺、Cl⁻','water','none','gas'],['pan','将溶液转入蒸发皿。NaCl 溶解度随温度变化小。','NaCl 溶液','water','none'],['heat','蒸发到出现较多晶体时停止加热，利用余热蒸干。','NaCl 晶体','dry','white']],
+[['lime','Mg²⁺ + 2OH⁻ → Mg(OH)₂↓。镁被富集到固相。','盐溶液与 Mg(OH)₂','water','white'],['filter','镁元素在白色沉淀中。','Mg(OH)₂','water','white'],['residue','保留沉淀，表面还附有母液。','含可溶杂质的 Mg(OH)₂','dry','white'],['wash','洗去附着的可溶性盐。','洗净的 Mg(OH)₂','dry','white'],['acid','Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O。','Mg²⁺、Cl⁻','water','none'],['salt','工业脱水工序已完成。含水氯化镁不能简单蒸干得到纯无水盐。','无水 MgCl₂','dry','white'],['cell','工业电解熔融无水 MgCl₂，阴极发生 Mg²⁺ + 2e⁻ → Mg。','金属镁（冷却后）','dry','gray']],
+[['per','2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O。先改变铁的价态。','Cu²⁺、Fe³⁺、H⁺、SO₄²⁻','aqua','none'],['oxide','CuO 消耗酸且不引入其他金属离子，铁转化为红褐色沉淀。','Cu²⁺、SO₄²⁻ 与 Fe(OH)₃','blue','rust'],['filter','滤纸上是氢氧化铁，目标铜还在蓝色溶液中。','Fe(OH)₃','blue','rust'],['liquid','收集滤液，用于结晶。','CuSO₄ 溶液','blue','none'],['pan','把蓝色溶液转入蒸发皿。','CuSO₄ 溶液','blue','none'],['heat','蒸发掉一部分水，保留浓溶液。','浓 CuSO₄ 溶液','blue','none'],['cool','冷却时溶解度下降，蓝色晶体析出。','晶体和结晶母液','aqua','cyan'],['filter','铜元素一部分进入晶体，还有少量留在母液中。','CuSO₄·5H₂O 晶体','aqua','cyan'],['residue','保留晶体，注意不要用大量水冲洗。','带母液的晶体','dry','cyan'],['wash','少量冷水快速洗涤，减少晶体溶解。','湿润的蓝色晶体','dry','cyan'],['dry','低温干燥，去除附着水，保留结晶水。','CuSO₄·5H₂O','dry','cyan']],
+[['grind','同样多的矿石磨成粉，增加接触面积，加快酸浸。','细矿粉','dry','rust'],['acid','Fe₂O₃ + 6H⁺ → 2Fe³⁺ + 3H₂O。SiO₂ 不溶于稀盐酸。','Fe³⁺、Cl⁻、H⁺ 与 SiO₂','yellow','white'],['filter','二氧化硅留在滤纸上，铁已进入溶液。','SiO₂','yellow','white'],['liquid','保留含铁的滤液。','Fe³⁺、Cl⁻、H⁺','yellow','none'],['base','先中和余酸，再发生 Fe³⁺ + 3OH⁻ → Fe(OH)₃↓。','Fe(OH)₃ 与可溶性盐','water','rust'],['filter','这次铁在固体中，别沿用第一次的选择。','Fe(OH)₃','water','rust'],['residue','滤渣还附着含 Cl⁻ 的溶液。','带母液的 Fe(OH)₃','dry','rust'],['wash','用水洗去可溶杂质，保留最后一次洗液作检验。','洗涤后的 Fe(OH)₃','dry','rust'],['test','取末次洗液，用稀硝酸酸化后加 AgNO₃，无白色沉淀。','洗净的 Fe(OH)₃','dry','rust'],['fire','2Fe(OH)₃ → Fe₂O₃ + 3H₂O。铁仍为 +3 价。','纯 Fe₂O₃','dry','rust']]
+]
+let labState,labUndo=[],labMsg='',labKind='',labEffect='',labHint=false,labPH=20
+function newBench(){let [,desc,l,s]=models[idx];labState={pos:0,desc,l,s,paper:false,reagents:[],record:[]};labUndo=[];labMsg='把下方器材拖进操作区，或直接点器材。随时可以撤回。';labKind='note';labEffect='';labPH=20;labHint=false}
+function needed(){let k=recipes[idx][labState.pos]?.[0];if(k==='filter'&&!labState.paper)return 'paper'
+if(k==='treat')return ['base','ba','co'].find(x=>!labState.reagents.includes(x))
+return k}
+function rewind(){if(!labUndo.length)return;labState=labUndo.pop();labMsg='已撤回。观察当前物质，再试另一种操作。';labEffect='';labKind='note';persistBench();render()}
+function benchFail(message){labKind='wrong';labMsg=message+' 本次操作已回退。';labEffect='';render()}
+function handleTool(k){
+if(!Object.hasOwn(gear,k)||!kits[idx].split(' ').includes(k))return
+let st=labState,rec=recipes[idx][st.pos];if(!rec)return
+let [action,msg,desc,l,s,fx]=rec
+if(k==='filter'&&action==='filter'&&!st.paper)return benchFail('漏斗还没装滤纸，细小固体会穿过。')
+if(k==='acid'&&idx===0&&st.pos>=4&&st.pos<=6)return benchFail('酸会消耗除杂试剂，还能让部分沉淀溶解。例如 CaCO₃ + 2H⁺ → Ca²⁺ + H₂O + CO₂↑。')
+if(k==='co'&&action==='treat'&&!st.reagents.includes('ba'))return benchFail('如果后面再加过量 BaCl₂，最后还会剩下 Ba²⁺。本题每种除杂剂只用一次。')
+if(k==='heat'&&idx===2&&st.pos>=6)return benchFail('继续强热会损失结晶水，目标是蓝色的五水硫酸铜。')
+if(k==='oxide'&&idx===2&&action==='oxide'&&(labPH<32||labPH>=50))return benchFail(labPH<32?'pH 偏低，Fe³⁺ 尚未完全沉淀。':'pH 偏高，Cu²⁺ 也开始沉淀，会损失产品。')
+let treating=action==='treat'&&['base','co','ba'].includes(k)
+if(treating&&st.reagents.includes(k))return benchFail('这种试剂已经过量。再加只会增加后续除杂的负担。')
+if(!treating&&k!==needed()){
+let t=k==='liquid'||k==='residue'?(['liquid','residue'].includes(action)?'丢掉目标物了。'+msg:'先完成过滤，再选择保留的部分。'):k==='filter'||k==='paper'?'此时过滤不能完成目标。先判断目标元素在哪一相。':k==='wash'?'洗涤的对象是分出的固体，先看看有没有收集滤渣。':k==='heat'?'现在加热可能使杂质一起留下，先检查是否完成分离和转移。':k==='cell'?'不能直接电解水溶液取镁，需要无水盐。':k==='oxide'?'先检查铁的价态，题目给出的是 Fe³⁺ 的沉淀范围。':'这一步不能完成当前的分离目标。请核对原料、试剂和要保留的物质。'
+return benchFail(t)}
+labUndo.push(JSON.parse(JSON.stringify(st)));labHint=false;labKind='good';labEffect=fx||({rod:'rod',filter:'filter',heat:'heat',fire:'heat'})[k]||(gear[k][1]==='drop'?'drop':'')
+if(k==='paper'){st.paper=true;msg='滤纸紧贴漏斗内壁，液面应低于滤纸边缘。现在可以过滤。';labEffect='filter'}
+else if(treating){
+st.reagents.push(k);let has=x=>st.reagents.includes(x)
+msg={base:'Mg²⁺ + 2OH⁻ → Mg(OH)₂↓。仍有过量 OH⁻。',ba:'Ba²⁺ + SO₄²⁻ → BaSO₄↓。还要除掉多余的 Ba²⁺。',co:'Ca²⁺ 和 Ba²⁺ 分别生成难溶的 CaCO₃ 和 BaCO₃。'}[k]
+st.desc='液相　Na⁺、Cl⁻、'+[has('base')?'OH⁻':'Mg²⁺',has('co')?'CO₃²⁻':'Ca²⁺',has('co')?'':has('ba')?'Ba²⁺':'SO₄²⁻'].filter(Boolean).join('、')+'。固相　'+[has('base')?'Mg(OH)₂':'',has('ba')?'BaSO₄':'',has('co')?'CaCO₃、BaCO₃':''].filter(Boolean).join('、')
+st.s=st.reagents.length===3?'white2':'white';if(st.reagents.length===3)st.pos++
+}else{Object.assign(st,{desc,l,s,paper:false,pos:st.pos+1})}
+st.record.push([gear[k][0]+(k==='oxide'?' · pH '+(labPH/10).toFixed(1):''),msg]);labMsg=msg
+if(!needed()){win('w'+idx);labMsg+=' 实验完成！试试下方的独立考题。'}
+persistBench();render()}
+function bench(){
+let st=labState,need=needed(),split=['liquid','residue'].includes(need),next=recipes[idx][st.pos],done=!need
+return back('flow')+`<div class="between"><h2>${flows[idx][0]} · 虚拟实验台</h2><span class="tag">${done?'已完成':st.pos+' / '+recipes[idx].length}</span></div><p>${models[idx][0]}${idx===0?' 本题每种除杂剂只加一次，默认过量，盐酸自动取适量。':''}</p><div class="track"><i style="width:${100*st.pos/recipes[idx].length}%"></i></div>
+<div class="workgrid"><div class="labpic droppable" ondragover="event.preventDefault();this.classList.add('hot')" ondragleave="this.classList.remove('hot')" ondrop="event.preventDefault();this.classList.remove('hot');handleTool(event.dataTransfer.getData('text/plain'))">
+<div class="tag">${done?'最终产品':st.paper?'已装好滤纸':split?'过滤完成 · 选择保留哪一份':st.record.at(-1)?.[0]==='蒸发皿'?'蒸发皿中':'操作区 · 拖到这里'}</div>
+${split?`<div class="splitlab">${btn(glass(st.l,'none')+'滤液<br><small>'+({'0-3':'粗盐溶液','0-6':'含过量试剂的 NaCl 溶液','1-2':'可溶性盐','2-3':'硫酸铜溶液','2-8':'结晶母液','3-3':'氯化铁溶液','3-6':'可溶性盐'})[idx+'-'+st.pos]+'</small>',"handleTool('liquid')",'sample')}${btn(glass('dry',st.s)+'滤渣<br><small>'+st.desc+'</small>',"handleTool('residue')",'sample')}</div>`:(idx===0&&st.pos>=9||idx===2&&st.pos>=5&&st.pos<=7)?dish(st.l,st.s,labEffect==='heat'):glass(st.l,st.s,labEffect)}
+${split?'':`<b>${st.desc}</b>`}</div>
+<div class="stack"><div role="status" class="${labKind}">${labMsg}</div>
+${need==='oxide'?`<div class="panel"><b>调节 CuO 用量，设定目标 pH　<output id="labvalue">${(labPH/10).toFixed(1)}</output></b><input aria-label="目标 pH" type="range" min="20" max="55" value="${labPH}" oninput="labPH=+this.value;$('#labvalue').textContent=(labPH/10).toFixed(1)"><small>调好后使用 CuO，观察分离结果。</small></div>`:''}
+${done?`<div class="good"><b>实验通关 · ${flows[idx][0]}</b><p>下面换一个问法，看看能否独立写出答案。</p></div><div class="wrap">${btn('独立答题',`go('written',${idx})`)}${btn('下一项实验',`go('bench',${(idx+1)%4})`,'outline')}</div>`:`<div class="tools">${kits[idx].split(' ').map(k=>`<button draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${k}')" class="tool ${['drop','mortar'].includes(gear[k][1])?'react':['sun','heat','pan','ice'].includes(gear[k][1])?'thermal':''} ${st.reagents.includes(k)?'used':''} ${labHint&&need===k?'hot':''}" onclick="handleTool('${k}')">${gearIcon(k)}<span>${gear[k][0]}</span></button>`).join('')}</div>`}
+<div class="wrap">${!done?btn(labHint?'收起提示':'给我提示','labHint=!labHint;render()','outline'):''}${labUndo.length?btn('撤回一步','rewind()','outline'):''}${btn('重新实验','resetBench()','ghost')}</div>
+${labHint&&!done?`<div class="hint">下一步可以用「${gear[need][0]}」。${need==='paper'?'先做好固液分离的准备。':next[0]==='treat'?'先把溶液中不需要的离子变成沉淀。':need==='oxide'?'选在 3.2 ≤ pH ＜ 5.0 的区间。':next[1]}</div>`:''}</div></div>
+<p class="small" style="margin-top:14px">教学模拟只处理本题涉及的操作和主要反应。图中器皿为物料示意，工业工序已简化。请勿自行进行实物实验。</p>${section('实验记录',btn('原题分步解析',`go('play',${idx})`,'ghost'))}<div class="panel stack">${st.record.map(([n,m],i)=>`<div><b>${i+1}　${n}</b>　${m}</div>`).join('')||'<p>每完成一步，这里会记下操作目的与反应。</p>'}</div>`}
+
+
+const cases=[
+['标签掉了','NaCl Na₂CO₃ Na₂SO₄',['稀盐酸','BaCl₂'],['00','gw','0w'], '0gw','盐酸遇碳酸盐会放出气体。钡盐能沉淀碳酸根和硫酸根。碳酸盐遇酸产生 CO₂，硫酸盐遇盐酸无明显现象。'],
+['谁能溶于强碱？','MgCl₂ AlCl₃ NaCl',['少量 NaOH','过量 NaOH','过量氨水'],['www','wcw','000'],'wc','两种金属离子都能生成白色沉淀。只有 Al(OH)₃ 溶于过量 NaOH，氨水不具备这个效果。'],
+['卤素档案','NaCl NaBr NaI',['AgNO₃','淀粉溶液','BaCl₂'],['w00','p00','y00'],'wpy','三种卤化银的颜色依次为白、淡黄、黄。单独的 I⁻ 不能使淀粉变蓝。'],
+['金属的指纹','FeCl₃ CuCl₂ MgCl₂',['NaOH','Na₂SO₄'],['r0','b0','w0'],'brw','NaOH 能把三种离子分别变成红褐色、蓝色、白色沉淀。此处只根据反应后的现象判定。'],
+['水厂的样本','BaCl₂ NaOH NaCl',['Na₂SO₄','酚酞','AgNO₃（稀硝酸酸化）'],['w0w','0R0','00w'],'wR','Ba²⁺ 与 SO₄²⁻ 生成白色沉淀，NaOH 使酚酞变红。两种氯化物都能产生 AgCl。']
+]
+const clues={0:['无明显变化','water','none'],g:['产生气泡','water','none','gas'],w:['白色沉淀','water','white'],p:['淡黄色沉淀','water','cream'],y:['黄色沉淀','water','yellow'],r:['红褐色沉淀','water','rust'],b:['蓝色沉淀','water','cyan'],R:['溶液变红','red','none'],c:['先白后溶','water','none']}
+let detective,route
+function newCase(){detective={order:shuffle([0,1,2]),notes:[[],[],[]],labels:['','',''],tool:0,shots:0,won:false,feedback:'',reveal:false}}
+function testBottle(i){
+let d=detective,r=cases[idx],j=d.tool;if(d.won)return
+if(d.notes[i].find(item=>item[0]===j)){d.feedback='这项已经测过了，可查下方记录。';render();return}
+d.notes[i].push([j,r[3][d.order[i]][j]]);d.shots++;d.feedback='';render()}
+function certify(){
+let d=detective,t=cases[idx][1].split(' ')
+if(d.won)return
+if(new Set(d.labels).size!==3||d.labels.includes('')||d.notes.filter(a=>a.length).length<2){d.feedback='至少检验两瓶，并给三个样品贴上不同的标签。';render();return}
+if(canProve()>1){d.feedback='现有证据还符合 '+canProve()+' 种排列。换试剂或检验另一瓶，排除其他可能再提交。';render();return}d.won=d.labels.every((l,i)=>l===t[d.order[i]])
+if(d.won){let k='c'+idx;dataPlus().best[k]=Math.min(dataPlus().best[k]||99,d.shots);win(k);d.feedback=''}
+else{lost('c'+idx);let i=d.labels.findIndex((l,j)=>l!==t[d.order[j]]);d.feedback='第 '+(i+1)+' 瓶还没贴对。结合沉淀颜色、放气和试剂性质再判断。'}
+render()}
+function levelBar(data,p,k){return `<div class="wrap">${data.map((a,i)=>btn((passed(k+i)?'✓ ':'')+(i+1)+' · '+a[0],`go('${p}',${i})`,'chip '+(idx===i?'on':''))).join('')}</div>`}
+function mystery(){
+let d=detective,[title,names,tools,,,ex]=cases[idx],best=dataPlus().best['c'+idx]
+return back('games')+head('失踪的标签','三瓶样品每局重新打乱。选试剂，点样品检验，再给它们贴标签。每次都取一份新样品。')+levelBar(cases,'mystery','c')+`<br><div class="panel stack"><div class="between"><h2>${title}</h2><small>检验 ${d.shots} 次 · 最佳 ${best||'—'} 次</small></div><div class="wrap">${tools.map((t,i)=>btn(gearIcon('base')+t,`detective.tool=${i};render()`,'chip '+(d.tool===i?'on':''))).join('')}</div>
+<div class="samples">${d.notes.map((a,i)=>{let [text,l,s,e]=a.length?clues[a.at(-1)[1]]:['点击检验','clear','none']
+return `<div class="sample"><button onclick="testBottle(${i})"><b>样品 ${'ABC'[i]}</b>${glass(l,s,e,text)}<b>${text}</b></button><select aria-label="样品${'ABC'[i]}标签" onchange="detective.labels[${i}]=this.value" ${d.won?'disabled':''}><option value="">贴标签</option>${names.split(' ').map(n=>`<option ${d.labels[i]===n?'selected':''}>${n}</option>`).join('')}</select>${a.map(([j,k])=>`<small>${tools[j]}<br>${clues[k][0]}</small>`).join('')}</div>`}).join('')}</div>
+${d.won?`<div class="good prize"><h3>${d.shots===2?'最少两次，完美破案！':'标签全部归位！'}</h3>${ex}</div>`:d.feedback?`<div class="hint">${d.feedback}</div>`:''}
+<div class="wrap">${d.won?btn(idx===4?'返回游戏大厅':'下一案',idx===4?"go('games')":`go('mystery',${idx+1})`):btn('提交标签','certify()')}${btn('重新洗牌',`go('mystery',${idx})`,'outline')}${btn('查反应线索','detective.reveal=!detective.reveal;render()','ghost')}</div>${d.reveal?'<div class="note">'+ex+'</div>':''}<small>尽量减少检验次数，证据要能唯一确定三瓶样品。只展示题目中的特征现象，忽略原液底色和次要干扰。</small></div>`}
+const routes=[
+['石灰循环','CaCO₃','Ca(OH)₂',rows(`
+CaCO₃|高温|CaO|CaCO₃ → CaO + CO₂↑
+CaO|水|Ca(OH)₂|CaO + H₂O → Ca(OH)₂
+CaCO₃|稀盐酸|CaCl₂|CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑
+CaCl₂|Na₂CO₃|CaCO₃|Ca²⁺ + CO₃²⁻ → CaCO₃↓
+CaO|稀盐酸|CaCl₂|CaO + 2HCl → CaCl₂ + H₂O`),2],
+['铁的变身','Fe','Fe(OH)₃',rows(`
+Fe|稀盐酸|FeCl₂|Fe + 2HCl → FeCl₂ + H₂↑
+FeCl₂|适量 NaOH|Fe(OH)₂|Fe²⁺ + 2OH⁻ → Fe(OH)₂↓
+Fe(OH)₂|湿润空气|Fe(OH)₃|4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃
+Fe(OH)₂|稀盐酸|FeCl₂|Fe(OH)₂ + 2HCl → FeCl₂ + 2H₂O
+FeCl₂|酸性 H₂O₂|FeCl₃|2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O（盐酸环境）
+FeCl₃|适量 NaOH|Fe(OH)₃|Fe³⁺ + 3OH⁻ → Fe(OH)₃↓
+FeCl₃|铁粉|FeCl₂|2Fe³⁺ + Fe → 3Fe²⁺`),3],
+['铜的变色之旅','Cu','CuO',rows(`
+Cu|FeCl₃|CuCl₂|Cu + 2Fe³⁺ → Cu²⁺ + 2Fe²⁺（分离出铜盐）
+CuCl₂|NaOH|Cu(OH)₂|Cu²⁺ + 2OH⁻ → Cu(OH)₂↓
+CuCl₂|铁粉|Cu|Cu²⁺ + Fe → Fe²⁺ + Cu
+Cu(OH)₂|滤出加热|CuO|Cu(OH)₂ → CuO + H₂O
+Cu(OH)₂|稀盐酸|CuCl₂|Cu(OH)₂ + 2HCl → CuCl₂ + 2H₂O`),3],
+['纯碱迷宫','Na₂O₂','NaHCO₃',rows(`
+Na₂O₂|水|NaOH|2Na₂O₂ + 2H₂O → 4NaOH + O₂↑
+Na₂O₂|干燥 CO₂|Na₂CO₃|2Na₂O₂ + 2CO₂ → 2Na₂CO₃ + O₂
+NaOH|少量 CO₂|Na₂CO₃|2NaOH + CO₂ → Na₂CO₃ + H₂O
+NaOH|过量 CO₂＋水|NaHCO₃|NaOH + CO₂ → NaHCO₃
+Na₂CO₃|过量 CO₂＋水|NaHCO₃|Na₂CO₃ + CO₂ + H₂O → 2NaHCO₃
+Na₂CO₃|石灰水|NaOH|Na₂CO₃ + Ca(OH)₂ → 2NaOH + CaCO₃↓`),2],
+['硅的归途','SiO₂','H₂SiO₃',rows(`
+Si|氧气中加热|SiO₂|Si + O₂ → SiO₂
+SiO₂|NaOH 溶液|Na₂SiO₃|SiO₂ + 2NaOH → Na₂SiO₃ + H₂O
+Na₂SiO₃|稀盐酸|H₂SiO₃|SiO₃²⁻ + 2H⁺ → H₂SiO₃↓
+SiO₂|碳与高温|Si|SiO₂ + 2C → Si + 2CO↑
+H₂SiO₃|受热|SiO₂|H₂SiO₃ → SiO₂ + H₂O`),2]
+]
+function newRoute(){let a=routes[idx];route={at:a[1],used:[],tries:0,msg:'',hand:shuffle(new Set(a[3].map(r=>r[1]))),won:false}}
+function useCard(i){let d=route,a=routes[idx],card=d.hand[i];if(d.won)return;d.tries++
+let edge=a[3].find(r=>r[0]===d.at&&r[1]===card)
+if(!edge)d.msg='这张卡没有本关允许的转化。想想目标物中元素的价态和酸碱性。'
+else{d.used.push(edge);d.at=edge[2];d.msg='';if(d.at===a[2]){d.won=true;let k='r'+idx;dataPlus().best[k]=Math.min(dataPlus().best[k]||999,d.tries);win(k)}}
+render()}
+function cardsGame(){
+let d=route,[name,start,end,edges,limit]=routes[idx],best=dataPlus().best['r'+idx]
+return back('games')+head('反应接力','打出试剂或条件卡，把起点转化为目标物。只追踪目标元素，分离步骤已简化。')+levelBar(routes,'relay','r')+`<br><div class="panel stack"><div class="between"><h2>${name}</h2><small>出牌 ${d.tries} 次 · 最佳 ${best||'—'} 次</small></div>
+<div class="routeboard"><div><small>当前物质</small><strong>${d.at}</strong></div>${ico('arrow')}<div><small>目标物</small><strong>${end}</strong></div></div>
+<div class="chain"><span>${start}</span>${d.used.map(r=>' → <span>'+r[2]+'</span>').join('')}</div>
+${d.won?`<div class="good prize"><h2>${d.tries===limit?'达成最短路线！':'转化成功！'}</h2>本关最短可用 ${limit} 张卡。</div>`:`<div class="hand">${d.hand.map((c,i)=>btn('<small>0'+(i+1)+'</small><b>'+c+'</b>',`useCard(${i})`,'playcard')).join('')}</div><small>本关只计入指定的主要反应。未收录的选择不代表化学上一定不能反应。</small>`}
+${d.msg?'<div class="hint">'+d.msg+'</div>':''}
+<div class="wrap">${d.won?btn(idx===4?'返回游戏大厅':'下一关',idx===4?"go('games')":`go('relay',${idx+1})`):''}${btn('重新发牌',`go('relay',${idx})`,'outline')}${!d.won?btn('提示下一张卡',`route.msg='可以试试「${edges.find(r=>r[0]===d.at)?.[1]}」。';render()`,'ghost'):''}</div>
+${d.used.slice().reverse().map(r=>`<div class="eq breathe"><small>${r[1]}</small><br>${r[3]}</div>`).join('')}</div>`}
+function tally(k){return Object.keys(dataPlus().pass).filter(v=>v[0]===k).length}
+function plusHub(){return `<div class="grid two gamelinks">${tile(5,'失踪的标签','自由选试剂，给三瓶未知液体找回标签。<br>已破案 '+tally('c')+' / 5',"go('mystery')")}${tile(6,'反应接力','把试剂当手牌，找出最短转化路线。<br>已通关 '+tally('r')+' / 5',"go('relay')")}</div><br><div class="note medalbox"><b>我的徽章</b>　${[['c',5,'鉴定专家'],['r',5,'转化高手'],['w',4,'实验能手'],['d',20,'考点全通']].map(([k,n,t])=>`<span class="chip ${tally(k)===n?'on':''}">${tally(k)===n?'★ ':''}${t} ${tally(k)}/${n}</span>`).join(' ')}</div>`+section('基础挑战')}
+function plusReview(){return Object.keys(dataPlus().miss).map(k=>{let i=+k.slice(1),d=k[0]==='d';return btn('<b>待订正　'+(d?drills[i]:cases[i])[0]+'</b>　'+ico('right'),`jump('${d?'focus':'mystery'}',${i})`,'tile')}).join('')}
+
+paths.menu='M3 6h18M3 12h18M3 18h18'
+paths.close='M5 5l14 14M5 19 19 5'
+paths.tool='M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3'
+menus.ops[0]='tool'
+arts.push('<g transform="rotate(-9 32 32)"><rect x="11" y="9" width="42" height="49" rx="7" fill="#c6b5fa"/><rect x="16" y="14" width="32" height="38" rx="4" fill="white"/><rect x="23" y="5" width="18" height="12" rx="4" fill="#ffce64"/><path d="M23 28l3 3 6-7m-9 17 3 3 6-7m4-8h6m-6 13h6"/></g>',
+'<path d="M14 7h14v23L9 50q-4 8 5 8h33q8 0 4-8L32 30V7h6" fill="#fff"/><path d="M17 42q8-5 13-1t11-1l9 12q3 5-3 5H14q-6 0-3-5Z" fill="#56ccaf"/><path d="M22 7h15M25 17h4m-4 7h4"/><circle cx="47" cy="19" r="10" fill="#ffdb70"/><path d="M54 26l7 8M47 14v10m-5-5h10"/>',
+'<circle cx="31" cy="32" r="23" fill="#adede0"/><circle cx="31" cy="32" r="16" fill="#fff"/><path d="M44 49l13 12" stroke-width="8"/><path d="M25 24h12m-10 1v8l-6 7h20l-6-7v-8" fill="#e4bbff"/>',
+'<g transform="rotate(-10 32 32)"><rect x="7" y="12" width="30" height="43" rx="6" fill="#fece68"/><path d="M14 22h14m-14 8h9"/></g><g transform="rotate(12 32 32)"><rect x="26" y="5" width="30" height="44" rx="6" fill="#cfbbff"/><path d="M33 27h15m-6-6 6 6-6 6"/></g>')
+function mobileNav(){let open=$('aside').classList.toggle('expanded');$('.mobilemenu').setAttribute('aria-expanded',open);$('.mobilemenu').innerHTML=ico(open?'close':'menu')+(open?'收起':'导航')}
+function deskHome(){
+let a=[['考点自测','20 个重点，写出你的答案',3,"go('focus')"],['反应观察室','12 组实验，看条件怎样改变结果',4,"go('observe')"],['闯关游戏','找回标签、反应接力和配平',2,"go('games')"]]
+return section('专项训练',btn('双线流程挑战 '+ico('arrow'),"go('hard')",'ghost'))+`<div class="grid actions">${a.map(([t,p,j,f],i)=>btn(`<div class="between">${art(j)}${ico('up')}</div><h3>${t}</h3><p>${p}</p>`,f,'dashcard')).join('')}</div>`}
+function sideLinks(){return `<div class="resources"><div class="section"><h2>随手查</h2></div><div class="panel">${[['elements','28 种元素','atom'],['library','74 条反应式','book'],['ops','14 类操作','tool']].map(([k,p,i])=>btn(`<i>${ico(i)}</i><div><b>${menus[k][1]}</b><small>${p}</small></div><span class="push">${ico('right')}</span>`,`go('${k}')`,'linebtn')).join('')}</div><div class="section"><h2>实验进度</h2></div><div class="panel stack">${flows.map(([t],i)=>btn(ico(passed('w'+i)?'check':'circle')+t,`go('bench',${i})`,'row')).join('')}</div></div>`}
+
+
+const writeTasks=rows(`
+过滤为什么要排在加酸前|某 NaCl 溶液已经除杂，烧杯中有 CaCO₃、Mg(OH)₂ 沉淀，水中还有过量 Na₂CO₃ 和 NaOH。小林建议先加盐酸再过滤。请评价并说明正确顺序的理由。|应先过滤再向滤液中加入适量稀盐酸。若先加酸，CaCO₃、Mg(OH)₂ 会溶解，Ca²⁺、Mg²⁺ 会重新进入溶液。过滤后加酸可以除去过量 CO₃²⁻ 和 OH⁻。|明确写出先过滤、后向滤液加适量稀盐酸。/指出酸会使沉淀重新溶解，让杂质离子回到溶液。/点出加酸的对象是剩余的 CO₃²⁻ 和 OH⁻。|只写“除杂”没有说明除去什么，也没有说明先后顺序。|5
+用沉淀富集镁|浓缩海水中含 Mg²⁺ 和大量 Na⁺、Cl⁻。加入石灰乳后过滤、洗涤，再将所得固体转化为 MgCl₂。写出沉镁的离子方程式，解释洗涤目的，并说明用哪种酸转化及理由。|Mg²⁺ + 2OH⁻ → Mg(OH)₂↓。洗去沉淀表面附着的可溶性盐。选择盐酸，既能使 Mg(OH)₂ 溶解，又不会引入目标盐以外的新阴离子。|反应物、产物、系数与电荷正确，标出 ↓。/指出洗涤除去的是固体表面附着的可溶性盐。/选盐酸并说明不引入新种类的阴离子。|“洗掉镁离子”会把目标和杂质弄反。|7
+用题给数据确定 pH|另一批含 Fe²⁺ 的 CuSO₄ 溶液需要除铁。已知 Fe³⁺ 在 pH 3.6 时沉淀完全，Cu²⁺ 从 pH 5.4 开始沉淀。说明先加 H₂O₂ 的作用，写出合适的 pH 范围，并解释上限。|将 Fe²⁺ 氧化为 Fe³⁺，便于在较低 pH 时沉淀除铁。控制 3.6 ≤ pH ＜ 5.4。若 pH 达到 5.4，Cu²⁺ 也开始沉淀，过滤时会损失铜。|写明 Fe²⁺ 被氧化成 Fe³⁺，便于沉淀分离。/区间正确，左端含等号，右端不含等号。/说明上限是为防止 Cu²⁺ 沉淀导致产品损失。|沉淀范围由题给数据决定。别照搬模拟中的 3.2 和 5.0。|5
+从矿石算回收率|20.0 g 矿样中 Fe₂O₃ 的质量分数为 80%，杂质不含铁。盐酸浸取后过滤，再沉铁、灼烧，得到纯 Fe₂O₃ 14.4 g。写出酸浸离子方程式，说明第一次过滤保留哪部分，求铁的回收率。|Fe₂O₃ + 6H⁺ → 2Fe³⁺ + 3H₂O。铁以 Fe³⁺ 进入滤液，所以保留滤液。理论 Fe₂O₃ 质量为 20.0 × 80% = 16.0 g，铁回收率为 14.4 ÷ 16.0 × 100% = 90%。|酸浸式配平，写 Fe³⁺，保留固体 Fe₂O₃。/保留滤液并说明铁元素的去向。/以 16.0 g 为理论质量，列式并算出 90%。|不能用矿样总质量 20.0 g 作分母。起点和终点都是 Fe₂O₃，可以直接用两者质量相比。|2`)
+function paperData(){let p=dataPlus();p.writing??={};return p.writing[idx]??={answer:'',checked:[],open:false}}
+function storeAnswer(a){paperData().answer=a;save()}
+function showRubric(){if(!paperData().answer.trim()){$('#written').focus();$('#askwrite').textContent='先试写一行，不会的地方可以写“暂时不会”。';return}
+paperData().open=true;save();render();reveal('#rubric')}
+function changeScore(j){let w=paperData();w.checked[j]=!w.checked[j];save();$('#grade').textContent=w.checked.filter(Boolean).length+' / 3 分'}
+function handIn(){let w=paperData();w.score=w.checked.filter(Boolean).length;save();render();reveal('#report')}
+function rewriteAnswer(){let w=paperData();w.open=false;w.checked=[];save();render();$('#written').focus()}
+function written(){
+let w=paperData(),[t,q,model,points,miss,op]=writeTasks[idx]
+return back('flow')+head('流程题 · 书面训练','每题 3 分。先自己写，再对照参考答案自评。评分细则供练习用，草稿保存在当前浏览器。')+
+`<div class="wrap">${flows.map(([title],i)=>btn(title,`go('written',${i})`,'chip '+(i===idx?'on':''))).join('')}</div><br>
+<div class="panel stack"><h2>${t}</h2><p class="ink lead">${q}</p><textarea id="written" rows="5" aria-label="我的答案" placeholder="写出你的答案。化学式可以用普通数字，箭头可以写成 ->。" oninput="storeAnswer(this.value)" ${w.open?'readonly':''}>${w.answer.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</textarea>
+${!w.open?`<div class="wrap">${btn('写好了，核对得分点','showRubric()')}<small id="askwrite"></small></div>`:`<div class="stack" id="rubric"><h3>参考答案</h3><div class="note">${model}</div><div class="between"><b>勾选自己写到的得分点</b><span class="tag" id="grade">${w.checked.filter(Boolean).length} / 3 分</span></div>${points.split('/').map((p,j)=>`<label class="criterion"><input type="checkbox" onchange="changeScore(${j})" ${w.checked[j]?'checked':''}>${p}</label>`).join('')}<p class="hint">易错提醒　${miss}</p><div class="wrap">${btn('记录自评分','handIn()')}${btn('收起答案再改一次','rewriteAnswer()','outline')}${btn('再做实验',`go('bench',${idx})`,'ghost')}</div></div>`}</div>
+<div id="report">${writingReport()}</div>`}
+function writingReport(){let r=dataPlus().writing||{},scores=Object.values(r).filter(a=>a.score!==undefined)
+return section('流程题书面训练',`<small>已自评 ${scores.length} / 4 题 · 已评部分 ${scores.reduce((n,w)=>n+w.score,0)} / ${scores.length*3} 分</small>`)+`<div class="panel">${writeTasks.map(([t],i)=>btn(ico(r[i]?.score===3?'check':'circle')+t+`<small class="push nowrap">${r[i]?.score===undefined?'开始练习':r[i].score+' / 3 分 · '+(r[i].score===3?'复习':'再练')}</small>`,`go('written',${i})`,'linebtn')).join('')}</div>`}
+function canProve(){let d=detective,tests=cases[idx][3];return [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].filter(x=>x.every((v,i)=>d.notes[i].every(([tool,result])=>tests[v][tool]===result))).length}
+function dish(l,s,heating){return `<svg class="glass" viewBox="0 0 300 214" role="img" aria-label="蒸发皿"><ellipse cx="150" cy="182" rx="118" ry="12" fill="#b3d9ce"/><g stroke="#24515b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#faffff" d="M37 84Q47 156 150 156T263 84Z"/><ellipse cx="150" cy="84" rx="113" ry="30" fill="#faffff"/><ellipse cx="150" cy="86" rx="101" ry="22" fill="${colors[l]}" stroke="#6ca0ae"/>${s!=='none'?Array.from({length:16},(_,j)=>`<rect x="${71+j*43%147}" y="${72+j*7%21}" width="12" height="10" stroke="#87a7bd" stroke-width="1" fill="${colors[s]}"/>`).join(''):''}${heating?'<path stroke="#de7a39" stroke-width="10" d="M67 167H233"/><path fill="none" stroke="#5caeb0" d="M120 62q-16-13 0-26t0-24m34 50q-16-13 0-26t0-24m34 50q-16-13 0-26t0-24"><animate attributeName="opacity" values=".3;1;.3" dur="1.8s" repeatCount="indefinite"/></path>':''}</g></svg>`}
+function elPicker(){
+return `<div class="elbrowser"><section class="elpicker"><div class="between"><b>选择元素</b><select aria-label="元素分类" onchange="filter=this.value;render()">${['全部','常考元素','金属','非金属','按原子序数'].map(f=>`<option ${filter===f?'selected':''}>${f}</option>`).join('')}</select></div>
+<div class="elements">${elements.map((r,i)=>[r,i]).filter(([[n,s],i])=>filter==='常考元素'?i<12:['金属','非金属'].includes(filter)?'Na Fe Al Mg Ca Cu K Ba Ag Li Be Zn Mn'.split(' ').includes(s)===(filter==='金属'):true).sort(([a],[b])=>filter==='按原子序数'?a[0]-b[0]:0).map(([[n,s,t],i])=>`<button class="element ${idx===i?'on':''}" ${tint(+elements[i][7]-1)} onclick="selectElement(${i})"><small>${n}</small><strong>${s}</strong>${t}</button>`).join('')}</div></section>`}
+function selectElement(i){let y=$('.elements').scrollTop;idx=i;render();$('.elements').scrollTop=y;if(innerWidth<=900)$('#detail').scrollIntoView({block:'start',behavior:'smooth'})}
+function persistBench(){
+let d=dataPlus();d.benches??={}
+if(!needed()||!labState.record.length)delete d.benches[idx]
+else d.benches[idx]={st:labState,undo:labUndo,ph:labPH}
+save()}
+function resumeBench(){
+let previous=dataPlus().benches?.[idx]
+if(!previous)return
+labState=previous.st;labUndo=previous.undo;labPH=previous.ph;labMsg='已接着上次的步骤。'+labState.record.at(-1)[1]
+}
+function resetBench(){newBench();persistBench();render()}
+const deepCases=[
+['钴锂分流 · 一次过滤，两种产品','分流｜氧化还原、结晶水、双回收率','一批正极材料含 19.60 g LiCoO₂ 和不溶性碳。酸浸时 H₂O₂ 只被氧化为 O₂，Li 和 Co 分别转为 Li⁺、Co²⁺。除碳后加入适量草酸铵，只有草酸钴结晶。锂留在母液，除去干扰后浓缩沉锂。','M / (g·mol⁻¹)　LiCoO₂ 98，CoC₂O₄·2H₂O 183，Li₂CO₃ 74。浸出率均为 90%，钴结晶收率 80%，最终得到 5.328 g Li₂CO₃。','正极材料 → 还原酸浸 → 除碳 → 加草酸铵 → 过滤','甲 · 滤渣处理','乙 · 母液处理','核算两条线的总收率','公开试卷第 30 题 · 钴锂回收','https://cdn.gaokzx.com/zixunzhan/202403/87d0707c-dca1-49ec-9886-267ea2332478.pdf#page=6',rows(`
+S|酸浸配平|2LiCoO₂ + aH⁺ + bH₂O₂ → 2Li⁺ + 2Co²⁺ + O₂↑ + cH₂O。依次填 a、b、c。|=6 1 4|用空格隔开三个系数。先用电荷定 a。|右边总电荷为 +6，所以 a = 6。两个 Co 各得 1 e⁻，一个 H₂O₂ 失 2 e⁻，故 b = 1。氢守恒得 c = 4。
+A|辨认晶体|晶体中每个 Co²⁺ 配一个草酸根，另含两个结晶水。写出完整化学式。|=CoC₂O₄·2H₂O|结晶水前可输入半角点号。|Co²⁺ 与 C₂O₄²⁻ 恰好 1∶1。结晶水参与晶体质量计算，不改变电荷。
+A|洗涤损失|要尽可能回收沉淀表面附着的锂，且避免大量溶解晶体，洗液应如何处理？|少量冷水分次洗，洗液并入乙线/用大量热水洗，洗液并入甲线/不洗，直接把晶体送去干燥|假定晶体冷水中溶解度小，锂盐易溶。|附着的母液带有 Li⁺。洗液送去乙线既减小锂损失，又减少晶体夹带的杂质。
+A|称量产品|假定洗涤损失已计入结晶收率，得到晶体多少 g？|=26.352|先算浸出的钴，再乘 80%。写精确计算值。|19.60 ÷ 98 × 0.90 × 0.80 = 0.144 mol。晶体质量为 0.144 × 183 = 26.352 g。
+B|沉锂试剂|本题给定 Li₂CO₃ 在热水中溶解度更小，Li₂SO₄ 易溶。母液已按题意净化，哪种操作较合理？|加入 Na₂CO₃ 溶液，适度加热浓缩后趁热过滤/加 Na₂SO₄ 后立即过滤/加 Na₂CO₃ 后用大量冰水稀释|不要把冷却结晶的经验直接套用。|2Li⁺ + CO₃²⁻ → Li₂CO₃↓。选盐要看目标阴离子，过滤温度看题给的溶解度变化。
+B|反推收率|以浸出液中的锂为基准，乙线锂回收率为百分之几？|=80|填百分数前的数字。1 mol Li₂CO₃ 含 2 mol Li。|浸出液含 0.18 mol Li。产品含 Li 为 5.328 ÷ 74 × 2 = 0.144 mol。0.144 ÷ 0.18 = 80%。
+J|跨线核算|同学把两条支路的 80% 相乘再乘 90%，得到 57.6%。以原料为基准，实际钴、锂总回收率分别是多少？|两者各为 72%/两者各为 57.6%/钴 72%，锂 80%|在图上分别走一遍 Co 和 Li 的路线。|钴和锂只共用浸出步骤。每条支路各乘自己的收率，0.9 × 0.8 = 0.72。平行支路的收率不能相乘。`)],
+['双料合流 · 草酸亚铁的产率陷阱','合流｜限量试剂、弱酸、纯度校正','甲线有 0.120 mol Fe²⁺ 和 0.020 mol Fe³⁺，加过量铁粉还原后滤去余铁，忽略其他耗铁反应。乙线把 12.60 g H₂C₂O₄·2H₂O 配成 250 mL 溶液。两线全部合并，析出 FeC₂O₄·2H₂O。','两种晶体的摩尔质量依次为 126、180 g/mol。合流前的损失忽略。收集干燥样品 16.20 g，产品质量分数为 90.0%。','两份独立进料 · 可以先做任一支路','甲 · 铁盐净化','乙 · 草酸配液','混合沉淀 → 过滤洗涤 → 核算产率','2023 高考冲刺模拟（八）· 草酸亚铁','https://cdn.zizzs.com/zixunzhan/202310/9775b015-6ec6-485e-9c47-aba717b1fab8.pdf#page=5',rows(`
+A|调节铁价态|选铁粉作还原剂有什么好处？|铁粉还原 Fe³⁺，且不引入其他金属离子/铁粉使 Fe²⁺ 氧化为 Fe³⁺/铜粉一定不能与 Fe³⁺ 反应|设想反应后滤液中会多出什么。|Fe + 2Fe³⁺ → 3Fe²⁺。铜也能还原 Fe³⁺，但会带入 Cu²⁺，可能干扰后续沉淀。
+A|物料增量|过滤后送往合流点的 Fe²⁺ 有多少 mol？|=0.150|参与反应的铁粉也会进入溶液。|0.020 mol Fe³⁺ 消耗 0.010 mol Fe，形成 0.030 mol Fe²⁺。总量为 0.120 + 0.030 = 0.150 mol。
+B|结晶水|草酸溶液的物质的量浓度是多少 mol/L？|=0.40|不能用无水草酸的摩尔质量 90。|12.60 ÷ 126 = 0.100 mol。定容到 0.250 L，浓度为 0.400 mol/L。
+B|配液误差|烧杯里有少量草酸溶液残留，未洗涤便定容。若甲线不变，与原计划相比，按实际投料最多能得到的产品质量如何变化？|减小，因为损失的是限量试剂/不变，因为铁盐足够/增大，因为实际水量增加|比较两种进料的物质的量。|草酸原本就只有 0.100 mol，少于铁盐。再损失一部分，会直接降低最多能生成的晶体量。
+J|合流方程式|直接使用弱酸 H₂C₂O₄。Fe²⁺ + H₂C₂O₄ + aH₂O → FeC₂O₄·2H₂O↓ + bH⁺。填 a、b。|=2 2|电荷决定 b，晶体中的氧决定 a。|草酸是弱酸，离子式中保留分子。电荷守恒得 b = 2，氧守恒得 a = 2。母液酸性增强。
+J|校正产率|按正常无转移损失的题设计算，校正纯度后产率为百分之几？|=81|先找限量试剂。样品中杂质不计入产量。|理论质量 = 0.100 × 180 = 18.0 g。实得纯品 = 16.20 × 0.90 = 14.58 g，产率为 81%。
+J|查漏补缺|若按计划进料，且未进入纯品的铁全部留在母液和洗液中，其中共有铁多少 mol？|=0.069|用总铁量减去纯品中的铁。|纯品含铁 14.58 ÷ 180 = 0.081 mol，剩余 0.150 − 0.081 = 0.069 mol。限量试剂未完全转化时不能只算初始过量部分。`)],
+
+['萃取分流 · 从磷精矿中找钪','回流｜分液、草酸盐、热分解','酸浸净化后有 0.100 mol Sc³⁺。每次用新鲜或再生有机剂萃取，可把当次水相中 80% 的钪转入有机相。第一轮的萃余水相再萃取一次，合并两次有机相后反萃取，将其中钪全部转入新水相。','本题设有机相密度比水相小，互不相溶。合并后的钪全部制成 Sc₂(C₂O₄)₃·6H₂O。相对原子质量 Sc 45、O 16、C 12、H 1。','含钪水相 → 第一次萃取 → 静置分液','甲 · 上层有机相','乙 · 下层水相再萃取','两份有机相合并 → 反萃 → 草酸沉钪 → 灼烧。反萃后的有机剂 ↶ 返回萃取','磷精矿提钪 · 公开试卷第 18 题','https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202402/20240228070806_LxDpjv.pdf#page=5',rows(`
+S|选择仪器|要分别收集两相，哪项操作正确？|分液漏斗下口放出水相，上口倒出有机相/过滤，滤渣是有机相/从下口连续放出两层并混入同一烧杯|先看密度，再看两种液体能否互溶。|两相互不相溶，采用分液。题给有机相密度小，位于上层。不能默认所有有机相都在上面。
+A|第一份钪|第一轮进入上层的钪有多少 mol？|=0.08|按本次进入萃取器的量计算。|0.100 × 0.80 = 0.080 mol。尚有 0.020 mol 钪留在下层。
+A|溶剂回路|反萃后，检测到有机相几乎不含钪且萃取剂未发生不可逆变化。它适合返回哪里？|再生后返回萃取工序/送去草酸沉钪/与草酸钪晶体一起灼烧|逆着箭头找第一次消耗这种物料的工序。|有机剂的作用是转移并富集目标物。再生回用可减少新鲜萃取剂消耗，已转入新水相的钪送去沉钪。
+B|第二份钪|从第一次的萃余水相中又能提取多少 mol 钪？|=0.016|第二轮的分母变了。|0.100 × 0.20 × 0.80 = 0.016 mol。末次萃余水相还有 0.004 mol。
+J|草酸用量|两份有机相合并后，沉钪理论消耗 H₂C₂O₄ 多少 mol？|=0.144|用 Sc³⁺ 与 C₂O₄²⁻ 的电荷推导最简比。|2Sc³⁺ + 3H₂C₂O₄ + 6H₂O → Sc₂(C₂O₄)₃·6H₂O↓ + 6H⁺。消耗量为 0.096 × 3/2 = 0.144 mol。
+J|失重平台|取 1 mol 晶体加热，某平台剩余固体 354 g。已知此阶段只脱水，写出固体化学式。|=Sc₂(C₂O₄)₃|先算无水草酸钪的摩尔质量。|2 × 45 + 3 × 88 = 354。晶体起始质量 462 g，差值 108 g 恰好为 6 mol 水。
+J|灼烧配平|空气中完全灼烧，仅得 Sc₂O₃ 和 CO₂。2Sc₂(C₂O₄)₃ + aO₂ → bSc₂O₃ + cCO₂。填 a、b、c。|=3 2 12|先配钪和碳，最后数氧。可用化合价复核。|右侧共 6 + 24 = 30 个 O，左侧草酸盐已有 24 个 O，需补 3O₂。每个碳从 +3 升至 +4。`)],
+['钛铁联产 · 母液到底回多少','双产品｜离子配平、回流、稳态约束','简化模型中，FeTiO₃ 经硫酸浸出生成 Fe²⁺、TiO²⁺（一个 O，整个离子带两个正电荷）和水。除杂后先析出 FeSO₄·7H₂O，再从含钛母液水解得 TiO₂·H₂O。水解后的含酸母液可部分回用。','每批新料带入 100 mol Ti 和 100 mol Fe。铁一次结晶率 80%，剩余铁单独脱除，不循环。每轮水解回收进料钛的 90%。剩下的钛与可溶杂质随母液按相同比例回流，其余排出。每批新带入杂质 2 mol，杂质不沉淀。','酸浸 → 除杂 → 低温结晶 → 过滤','甲 · 绿矾晶体','乙 · 含钛母液','含酸滤液 ↶ 返回前端，另设排放口','2023 淄博一模钛铁矿题 · 专题汇编','https://zy.21cnjy.com/16362515',rows(`
+S|酸浸守恒|FeTiO₃ + aH⁺ → Fe²⁺ + TiO²⁺ + bH₂O。填 a、b。|=4 2|钛离子里已经有一个氧。|右侧总电荷 +4，故 a = 4。3 个氧中 1 个随钛走，另外 2 个组成水。
+A|绿矾产量|每批得到 FeSO₄·7H₂O 多少 kg？摩尔质量取 278 g/mol。|=22.24|结晶水质量也算在产品内。|100 × 0.80 × 278 ÷ 1000 = 22.24 kg。这里的 80% 只属于铁线。
+A|洗晶体|设绿矾在热水中溶解度明显更大，附着液中有钛。如何兼顾纯度和回收？|少量冷水快速洗晶体，洗液并入含钛母液/大量热水洗晶体，洗液丢弃/不洗晶体，直接加强热|一边考虑晶体损失，一边考虑附着液里的钛。|少量冷水能减少绿矾溶解损失，洗液返回乙线还能回收夹带的钛。强热可能破坏结晶水。
+B|水解产酸|TiO²⁺ + aH₂O → TiO₂·H₂O↓ + bH⁺。填 a、b。|=2 2|注意题设产物含一份水。|左侧总电荷 +2，故 b = 2。氧守恒得 a = 2。滤液含酸，是可回用的原因之一。
+B|第一次返料|从空系统开始，母液回流比例 50%。第二批进入水解器的钛共有多少 mol？|=105|新料与上一批返回的钛相加。|第一批未沉淀 10 mol，返回 5 mol。第二批进料为 100 + 5 = 105 mol。
+J|约束优化|稳定运行时，每批进入系统的杂质总量不能超过 8 mol。可选回流比例中，使钛回收率最高且不超标的是哪一个？|75%/80%/50%|稳定时，批批都有相同的杂质量 I，满足 I = 2 + rI。|I = 2/(1−r) ≤ 8，故 r ≤ 0.75。80% 会使杂质达到 10 mol，50% 尚有回收空间。
+J|稳态总收率|按 75% 回流。稳定后每批成品所含钛相对于新料钛的回收率是百分之几？保留两位小数。|=97.30|设水解器进料为 T，T = 100 + 0.75 × 0.10T。|T = 100 ÷ 0.925。每批得到 0.90T mol 钛，除以新料的 100 mol，得 97.30%。回流部分不能当作新料重复计入分母。`)]
+]
+
+
+function hardBook(){let p=dataPlus();p.hard??={};return p.hard}
+function hrecord(i=idx){let b=hardBook();return b[i]??={right:{},wrong:{},peek:{},draft:{}}}
+function totalDeep(i){let a=hrecord(i);return Object.keys(a.right).length}
+function deepList(){return `<div class="grid two deepList">${deepCases.map(([t,p],i)=>btn(`<div class="between"><span class="tag">专题 0${i+1}</span><small>已过 ${totalDeep(i)} / 7</small></div><h3>${t}</h3><p>${p}</p>`,`startDeep(${i})`,'tile')).join('')}</div>`}
+function startDeep(i){let j=deepCases[i][10].findIndex((r,n)=>!hrecord(i).right[n]);go('deep',i,Math.max(0,j))}
+function hardHub(){return back('flow')+head('双线流程挑战','四套高三题型改编，每题 7 个任务。先判断物料往哪走，再计算。两条支路可以交替做。')+deepList()+section('遇到草酸，先抓这三个区别')+`<div class="panel stack"><div class="eq">H₂C₂O₄ ⇌ H⁺ + HC₂O₄⁻　　HC₂O₄⁻ ⇌ H⁺ + C₂O₄²⁻</div><b>① 草酸是二元弱酸，草酸根是带两个负电荷的整体。</b><p>加草酸时，离子式保留 H₂C₂O₄。加易溶的草酸铵时，可直接写 C₂O₄²⁻。酸度过高时可用的草酸根减少，沉淀可能不完全。</p><b>② 写盐时按电荷配比，数质量时算上结晶水。</b><p>Fe²⁺ 与草酸根按 1∶1 结合，Sc³⁺ 则按 2∶3 结合。H₂C₂O₄·2H₂O 的摩尔质量是 126 g/mol，1 mol 晶体仍只提供 1 mol 草酸。</p><b>③ 生成草酸盐和氧化草酸是两回事。</b><p>生成 FeC₂O₄ 时碳仍为 +3 价。若 C₂O₄²⁻ 变成 2CO₂，则两个碳各失一个电子，合计失 2 个电子。</p></div>`+section('读图小抄')+`<div class="note">分流时分别追元素。合流时先找限量试剂。回流时给“新料 + 返回料”设未知数。题中萃取、热失重和稳态计算属于拓展，解题条件已给出。</div>`}
+const materialPaths=[
+['草酸钴晶体 → 洗涤 → 干燥称量','含锂滤液 ＋ 甲线洗液 → 净化 → 加碳酸钠 → 过滤取固体'],
+['混合铁盐 → 加铁粉 → 过滤去余铁 → 取滤液','二水合草酸 → 溶解 → 转移、洗涤 → 定容'],
+['第一次萃取的有机相 → 暂存待合并','萃余水相 → 第二次萃取 → 取有机相，余水另处理'],
+['含铁晶体 → 洗涤 → 绿矾产品，洗液送乙线','含钛母液 → 脱除余铁 → 水解 → 过滤取水合氧化钛']]
+function deepMap(){
+let a=deepCases[idx],q=a[10],r=hrecord()
+let lane=k=>q.map(([g,n],i)=>g!==k?'':btn(`<span>${r.right[i]?'✓':i+1}</span>${n}`,`deepNode(${i})`,'dnode '+(step===i?'active':r.right[i]?'passed':r.wrong[i]?'missed':''))).join('')
+return `<div class="flowgraph"><b>${a[4]}</b>${lane('S')}${idx===1?'':'<div class="fork"></div>'}<div class="lanes"><div><b>${a[5]}</b><p>${materialPaths[idx][0]}</p>${lane('A')}</div><div><b>${a[6]}</b><p>${materialPaths[idx][1]}</p>${lane('B')}</div></div>${idx===0||idx===3?'<div style="margin-top:10px">↓　分别核算　↓</div>':'<div class="fork invert"></div>'}<b>${a[7]}</b>${lane('J')}<small>点任意节点答题 · ✓ 已掌握</small></div>`}
+let deepChoices=[],deepHint=false,deepError='',deepRate=50
+function deepInit(){deepChoices=shuffle([0,1,2]);deepHint=false;deepError='';deepRate=50}
+function deepNode(i){step=i;deepInit();render();$('#hardq').scrollIntoView({block:'nearest'})}
+function nextDeep(){let r=hrecord();for(let j=1;j<=7;j++){let n=(step+j)%7;if(!r.right[n])return deepNode(n)}go('hard')}
+function deepInput(text){return text.normalize('NFKC').replace(/[。．.⋅•*]/g,'·').replace(/\s/g,'')}
+function deepGrade(v){
+let r=hrecord(),a=deepCases[idx][10][step][3],w=a.slice(1),x=String(v).trim().normalize('NFKC').replace(/[，,、]+/g,' ').replace(/[%％]$/,'').trim()
+if(!x||r.right[step])return
+let ok=a[0]!=='='?v===0:/^[0-9. ]+$/.test(w)?x.split(/\s+/).length===w.split(' ').length&&x.split(/\s+/).every((n,j)=>/^\d*\.?\d+$/.test(n)&&+n===+w.split(' ')[j]):deepInput(v)===deepInput(w)
+if(ok){r.right[step]=true;deepError=''}else{r.wrong[step]=true;deepError='还没对。'+deepCases[idx][10][step][4]}
+save();render();reveal('#hardFeedback')}
+function deepReveal(){hrecord().peek[step]=true;save();render();reveal('#hardFeedback')}
+function deepText(v){hrecord().draft[step]=v;save()}
+function deepRestart(){let r=hrecord();r.right={};r.wrong={};r.peek={};r.draft={};save();startDeep(idx)}
+function calcRate(v){deepRate=+v;let x=v/100;return `回流 ${v}%　·　每批杂质 ${(2/(1-x)).toFixed(2)} mol　·　钛回收率 ${(90/(1-.1*x)).toFixed(2)}%　<b>${x>.75?'杂质超标':'符合上限'}</b>`}
+function deepPage(){
+let [title,tag,intro,info,,,,,source,url,q]=deepCases[idx],r=hrecord(),[lane,n,ask,a,h,why]=q[step],typed=a.startsWith('='),ok=r.right[step],show=ok||r.peek[step],done=totalDeep(idx),independent=q.filter((_,i)=>r.right[i]&&!r.wrong[i]&&!r.peek[i]).length
+let field=typed?`<form class="between" onsubmit="event.preventDefault();deepGrade($('#hardInput').value)"><input id="hardInput" aria-label="答案" autocomplete="off" placeholder="${a.includes(' ')?'填系数，用空格隔开':/[A-Z]/.test(a)?'输入化学式，数字用普通数字':'只填数值，不带单位'}" value="${(r.draft[step]||'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')}" oninput="deepText(this.value)" required><button class="primary nowrap">判题</button></form>`:deepChoices.map((j,i)=>btn('<b>'+'ABC'[i]+'</b>'+a.split('/')[j],`deepGrade(${j})`,'option')).join('')
+return back('hard','双线流程挑战')+head(title,tag)+`<div class="panel stack"><p class="ink">${intro}</p><div class="note">${info}</div></div><div class="between section"><h2>流程图</h2><small>通过 ${done} / 7　首次答对且未看解析 ${independent} / 7</small></div>
+<div class="deepgrid">${deepMap()}<div class="panel stack" id="hardq"><div class="between"><span class="tag">${{S:'共同步骤',A:'甲线',B:'乙线',J:'综合判断'}[lane]}</span><small>第 ${step+1} 问</small></div><h2>${n}</h2><p class="ink lead">${ask}</p>${ok?'':field}
+${ok?'':`<div class="between">${btn('给个提示','deepHint=true;render()','ghost')}${!show?btn('查看解析','deepReveal()','ghost'):''}</div>`}
+<div class="stack" id="hardFeedback" aria-live="polite">${deepError||deepHint&&!ok?`<div class="hint">${deepError||h}</div>`:''}
+${show?`<div class="good"><b>${ok?'答对了！':'参考答案　'}${typed?a.slice(1):a.split('/')[0]}</b><br>${why}</div>`:''}
+${idx===3&&step>=5&&show?`<div class="note"><b>验证回流比例</b><input type="range" aria-label="回流百分比" min="0" max="95" step="5" value="${deepRate}" oninput="$('#rates').innerHTML=calcRate(this.value)"><div id="rates">${calcRate(deepRate)}</div></div>`:''}
+${done===7?`<div class="note">全题完成。${independent===7?'七问全部首答正确。':'建议重做第 '+q.map((_,i)=>r.wrong[i]||r.peek[i]?i+1:'').filter(Boolean).join('、')+' 问。'}</div><div class="wrap">${btn('重练这套','deepRestart()','outline')}${btn('返回专题',"go('hard')")}</div>`:btn(ok?'下一道未完成题 →':'先做其他节点',ok?'nextDeep()':`deepNode(${(step+1)%7})`,ok?'primary':'outline')}</div></div></div>
+<p class="small" style="margin-top:18px">题型参考 <a target="_blank" rel="noopener noreferrer" href="${url}">${source} ↗</a>。本题为重新编写的教学模型，支路、数据和设问有改动，原卷链接需联网。只做纸面推演。</p>`}
+
+go('home')
+</script></html>
